@@ -64,7 +64,7 @@ For horizontal global irradiance $G$ (W/m²) and ambient temperature $T_a$ (°C)
 $$
 T_{\text{cell}} = T_a + \frac{45 - 20}{800} G,
 \qquad
-CF_{\text{PV}} = \operatorname{clip}\left(\frac{G}{1000}\left[1 - 0.004(T_{\text{cell}} - 25)\right](1 - 0.14),\, 0,\, 1\right).
+CF_{\text{PV}} = \mathrm{clip}\left(\frac{G}{1000}\left[1 - 0.004(T_{\text{cell}} - 25)\right](1 - 0.14),\, 0,\, 1\right).
 $$
 
 The 14 % loss factor represents wiring, inverter, soiling and availability losses

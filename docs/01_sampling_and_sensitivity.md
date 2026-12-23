@@ -46,9 +46,9 @@ so that the total variance is $V = \sum_i V_i + \sum_{i<j} V_{ij} + \cdots$. The
 first-order and total-order Sobol indices are
 
 $$
-S_i = \frac{\operatorname{Var}_{x_i}(\mathbb{E}_{x_{-i}}[f \mid x_i])}{V},
+S_i = \frac{\mathrm{Var}_{x_i}(\mathbb{E}_{x_{-i}}[f \mid x_i])}{V},
 \qquad
-S_{T_i} = \frac{\mathbb{E}_{x_{-i}}[\operatorname{Var}_{x_i}(f \mid x_{-i})]}{V}.
+S_{T_i} = \frac{\mathbb{E}_{x_{-i}}[\mathrm{Var}_{x_i}(f \mid x_{-i})]}{V}.
 $$
 
 $S_i$ is the share of variance explained by input $i$ alone. $S_{T_i}$ includes all

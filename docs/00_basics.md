@@ -37,17 +37,17 @@ perturbing inputs systematically, by variance-based Sobol indices or by screenin
 Suppose an illustrative annual cost model has two independent uncertain inputs:
 
 - $X \sim \text{Uniform}(0, 2)$ with mean $\mathbb{E}[X] = 1$ and variance
-  $\operatorname{Var}(X) = (2-0)^2/12 = 1/3$.
+  $\mathrm{Var}(X) = (2-0)^2/12 = 1/3$.
 - $Y \sim \text{Triangular}(0, 1, 2)$ with mean $\mathbb{E}[Y] = (0+1+2)/3 = 1$
   and variance
-  $\operatorname{Var}(Y) = (0^2 + 1^2 + 2^2 - 0\cdot1 - 0\cdot2 - 1\cdot2)/18 = 1/6$.
+  $\mathrm{Var}(Y) = (0^2 + 1^2 + 2^2 - 0\cdot1 - 0\cdot2 - 1\cdot2)/18 = 1/6$.
 
 Let the output be $Z = 3X + 2Y$. Because $X$ and $Y$ are independent,
 
 $$
 \mathbb{E}[Z] = 3(1) + 2(1) = 5,
 \qquad
-\operatorname{Var}(Z) = 9\left(\frac13\right) + 4\left(\frac16\right) = \frac{11}{3}.
+\mathrm{Var}(Z) = 9\left(\frac13\right) + 4\left(\frac16\right) = \frac{11}{3}.
 $$
 
 The standard deviation is $\sqrt{11/3} \approx 1.915$. A Monte Carlo estimate with
@@ -56,7 +56,7 @@ $\sqrt{(11/3)/10{,}000} \approx 0.019$ for the mean. That is the uncertainty of 
 estimate itself, not the uncertainty of $Z$.
 
 If you want the mean estimate to be within about 0.02 with one standard error, you
-need $n \ge \operatorname{Var}(Z)/0.02^2 = 9167$ samples. The standard error shrinks
+need $n \ge \mathrm{Var}(Z)/0.02^2 = 9167$ samples. The standard error shrinks
 like $1/\sqrt{n}$: reducing it by a factor of 10 needs 100 times more samples.
 
 The same calculation can be run with the package:
@@ -136,7 +136,7 @@ $\rho_S \approx 0.483$.
 <details>
 <summary>Short answers</summary>
 
-1. $\mathbb{E}[W] = 0$ and $\operatorname{Var}(W) = 4(1/3) + 9(1/6) = 17/6 \approx 2.833$.
+1. $\mathbb{E}[W] = 0$ and $\mathrm{Var}(W) = 4(1/3) + 9(1/6) = 17/6 \approx 2.833$.
 2. $n \ge (17/6) / 0.02^2 \approx 7083.3$, so 7084 samples.
 3. $(6/\pi)\arcsin(0.5/2) \approx 0.4826$.
 

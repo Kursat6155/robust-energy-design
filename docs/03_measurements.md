@@ -27,7 +27,7 @@ minimises $(x-y)^\top V^{-1}(x-y)$ subject to $Ax=b$:
 $$
 \hat{x} = y - VA^\top (AVA^\top)^{-1}(Ay-b),
 \qquad
-\operatorname{Cov}(\hat{x}) = V - VA^\top (AVA^\top)^{-1}AV.
+\mathrm{Cov}(\hat{x}) = V - VA^\top (AVA^\top)^{-1}AV.
 $$
 
 If some variables are unmeasured, the constraints are projected onto the measured
@@ -39,7 +39,7 @@ the balances:
 $$
 \chi^2 = (Ay-b)^\top (AVA^\top)^{-1}(Ay-b),
 \qquad
-\text{dof} = \operatorname{rank}(A),
+\text{dof} = \mathrm{rank}(A),
 \qquad
 p = 1 - F_{\chi^2_{\text{dof}}}(\chi^2).
 $$
@@ -48,7 +48,7 @@ A small $p$-value rejects the null hypothesis of no gross error at the chosen
 significance level $\alpha$. The **measurement z-test** checks each measurement:
 
 $$
-z_i = \frac{y_i - \hat{x}_i}{\sqrt{(V - \operatorname{Cov}(\hat{x}))_{ii}}}.
+z_i = \frac{y_i - \hat{x}_i}{\sqrt{(V - \mathrm{Cov}(\hat{x}))_{ii}}}.
 $$
 
 Large $|z_i|$ marks a suspect measurement. When a gross error is found, **serial
