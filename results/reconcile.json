@@ -1,0 +1,125 @@
+{
+  "linear_hand_example": {
+    "measured": [
+      10.4,
+      3.9,
+      6.2,
+      4.1
+    ],
+    "reconciled": [
+      10.32,
+      4.04,
+      6.28,
+      4.04
+    ],
+    "expected_hand_reconciled": [
+      10.32,
+      4.04,
+      6.28,
+      4.04
+    ],
+    "chi2": 0.03599999999999993,
+    "dof": 2,
+    "p_value": 0.9821610323583008,
+    "z_scores": [
+      0.1264911064067353,
+      -0.180739222823013,
+      -0.1264911064067353,
+      0.07745966692414784
+    ],
+    "covariance_diag": [
+      0.6000000000000001,
+      0.40000000000000024,
+      0.6000000000000001,
+      0.40000000000000013
+    ],
+    "analytic_covariance_matches": true
+  },
+  "linear_gross_error": {
+    "true": [
+      10.0,
+      4.0,
+      6.0,
+      4.0,
+      6.0
+    ],
+    "measured": [
+      15.0,
+      4.0,
+      6.0,
+      4.0,
+      6.0
+    ],
+    "chi2": 12.499999999999996,
+    "dof": 3,
+    "p_value": 0.00585266259332674,
+    "z_scores": [
+      3.5355339059327386,
+      -1.5811388300841884,
+      -1.5811388300841884,
+      -1.5811388300841895,
+      -1.5811388300841895
+    ],
+    "serial_eliminated_indices": [
+      0
+    ],
+    "reconciled_after_elimination": [
+      10.0,
+      4.0,
+      6.0,
+      4.0,
+      6.0
+    ],
+    "p_value_after_elimination": 1.0,
+    "dof_after_elimination": 2
+  },
+  "false_alarm_simulation": {
+    "n_trials": 3000,
+    "significance_level": 0.05,
+    "false_alarm_rate": 0.056,
+    "binomial_standard_error": 0.003979112128771107
+  },
+  "nonlinear_example": {
+    "measured": [
+      6.4,
+      4.1,
+      2.0,
+      4.05
+    ],
+    "reconciled": [
+      6.157200300668177,
+      4.104800200445452,
+      2.052400100222726,
+      4.212346171394256
+    ],
+    "chi2": 2.201919644741634,
+    "dof": 3,
+    "p_value": 0.5315703600415076,
+    "z_scores": [
+      1.4425198448164558,
+      -0.025726781714573932,
+      -0.26635305569127915,
+      -1.2049562833310201
+    ],
+    "constraint_residual_max_abs": 8.881784197001252e-16,
+    "covariance_diag": [
+      0.011669600663649925,
+      0.005186489183844414,
+      0.001296622295961107,
+      0.021847287856544665
+    ]
+  },
+  "no_redundancy_example": {
+    "measured": [
+      10.0,
+      200.0
+    ],
+    "dof": 0,
+    "p_value": 1.0,
+    "z_scores": [
+      null,
+      null
+    ],
+    "note": "Two meters and no balance constraint give zero redundancy; a bias cannot be detected."
+  }
+}

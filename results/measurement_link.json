@@ -1,0 +1,148 @@
+{
+  "site": "puglia",
+  "scenario": "central values, real typical weather year 2011 (Puglia)",
+  "costs_illustrative": true,
+  "stoichiometric_water_ratio_kg_per_kg": 8.94,
+  "measurement_cases": {
+    "hydrogen_meter_bias": {
+      "bias_fraction": 0.08,
+      "measured_h2_kg_h": 216.0,
+      "measured_water_kg_h": 1788.0,
+      "measured_power_mw": 10.0,
+      "apparent_sec_kwh_per_kg": 46.29629629629629,
+      "reconciled_h2_kg_h": 200.43809690703586,
+      "reconciled_water_kg_h": 1791.9165863489004,
+      "reconciled_sec_kwh_per_kg": 49.890715159993,
+      "chi2": 62.247612371856626,
+      "dof": 1,
+      "p_value": 3.02875939527992e-15,
+      "z_scores": [
+        7.8897156077932555,
+        -7.889715607793325
+      ],
+      "variance_weights": [
+        4.0,
+        9.0
+      ],
+      "serial_eliminated_indices": [
+        1
+      ],
+      "note": "One balance gives one degree of redundancy: the inconsistency is detected, but the z-test cannot distinguish the H2 and water meters because their standardised residuals have equal magnitude. WLS still recovers the H2 estimate through the variance weighting."
+    },
+    "power_meter_bias": {
+      "bias_fraction": -0.08,
+      "measured_h2_kg_h": 200.0,
+      "measured_water_kg_h": 1788.0,
+      "measured_power_mw": 9.200000000000001,
+      "apparent_sec_kwh_per_kg": 46.00000000000001,
+      "reconciled_h2_kg_h": 200.0,
+      "chi2": 0.0,
+      "p_value": 1.0,
+      "power_meter_has_balance_constraint": false,
+      "reconciled_sec_kwh_per_kg": 46.00000000000001,
+      "note": "The water/H2 balance does not involve the power meter. With no redundant power measurement or energy balance, reconciliation cannot detect or correct the power-meter bias."
+    }
+  },
+  "sec_cases": {
+    "true": 50.0,
+    "hydrogen_meter_bias": 46.29629629629629,
+    "power_meter_bias": 46.00000000000001,
+    "hydrogen_meter_reconciled": 49.890715159993,
+    "power_meter_reconciled": 46.00000000000001
+  },
+  "optimisation": {
+    "site": "puglia",
+    "seeds": [
+      77,
+      131,
+      197
+    ],
+    "pop_size": 20,
+    "generations": 40,
+    "baseline_true_design": {
+      "design": {
+        "pv_mw": 77.57252873708211,
+        "wind_mw": 0.0,
+        "battery_mwh": 0.0001421701700895399,
+        "electrolyser_mw": 28.964611336175746,
+        "tank_kg": 4229.045368789323
+      },
+      "true_lcoh_eur_per_kg": 6.4831304569342905,
+      "true_served_fraction": 0.8094960870302794
+    },
+    "cases": {
+      "true": {
+        "assumed_sec_kwh_per_kg": 50.0,
+        "design": {
+          "pv_mw": 77.57252873708211,
+          "wind_mw": 0.0,
+          "battery_mwh": 0.0001421701700895399,
+          "electrolyser_mw": 28.964611336175746,
+          "tank_kg": 4229.045368789323
+        },
+        "predicted_lcoh_eur_per_kg": 6.4831304569342905,
+        "true_lcoh_eur_per_kg": 6.4831304569342905,
+        "predicted_served_fraction": 0.8094960870302794,
+        "true_served_fraction": 0.8094960870302794,
+        "true_cost_error_eur_per_kg": 0.0,
+        "true_cost_error_fraction": 0.0,
+        "capacity_error_pv_fraction": 0.0,
+        "capacity_error_electrolyser_fraction": 0.0
+      },
+      "hydrogen_meter_bias": {
+        "assumed_sec_kwh_per_kg": 46.29629629629629,
+        "design": {
+          "pv_mw": 77.2642796101099,
+          "wind_mw": 0.0,
+          "battery_mwh": 0.0,
+          "electrolyser_mw": 27.81856448214187,
+          "tank_kg": 4492.9863705902935
+        },
+        "predicted_lcoh_eur_per_kg": 6.1669653073149675,
+        "true_lcoh_eur_per_kg": 6.490289870212222,
+        "predicted_served_fraction": 0.8315244743464755,
+        "true_served_fraction": 0.8045807607717043,
+        "true_cost_error_eur_per_kg": 0.00715941327793157,
+        "true_cost_error_fraction": 0.0011043142391611305,
+        "capacity_error_pv_fraction": -0.003973689294272775,
+        "capacity_error_electrolyser_fraction": -0.03956714076817269
+      },
+      "power_meter_bias": {
+        "assumed_sec_kwh_per_kg": 46.00000000000001,
+        "design": {
+          "pv_mw": 76.86167159050528,
+          "wind_mw": 0.0,
+          "battery_mwh": 0.0006529077034491338,
+          "electrolyser_mw": 27.63875941209119,
+          "tank_kg": 4494.373697187646
+        },
+        "predicted_lcoh_eur_per_kg": 6.141105443201575,
+        "true_lcoh_eur_per_kg": 6.491033315536827,
+        "predicted_served_fraction": 0.831809560725058,
+        "true_served_fraction": 0.8026489046971202,
+        "true_cost_error_eur_per_kg": 0.007902858602536256,
+        "true_cost_error_fraction": 0.001218988057549275,
+        "capacity_error_pv_fraction": -0.00916377431740234,
+        "capacity_error_electrolyser_fraction": -0.04577489090725739
+      },
+      "hydrogen_meter_reconciled": {
+        "assumed_sec_kwh_per_kg": 49.890715159993,
+        "design": {
+          "pv_mw": 77.41665754157339,
+          "wind_mw": 0.0,
+          "battery_mwh": 9.460349753743367e-05,
+          "electrolyser_mw": 28.917048022113278,
+          "tank_kg": 4229.963385672453
+        },
+        "predicted_lcoh_eur_per_kg": 6.474138447459482,
+        "true_lcoh_eur_per_kg": 6.483341437189599,
+        "predicted_served_fraction": 0.8095955591507402,
+        "true_served_fraction": 0.8088286433398971,
+        "true_cost_error_eur_per_kg": 0.0002109802553089679,
+        "true_cost_error_fraction": 3.25429600269711e-05,
+        "capacity_error_pv_fraction": -0.002009360762713075,
+        "capacity_error_electrolyser_fraction": -0.0016421181527495055
+      }
+    }
+  }
+}

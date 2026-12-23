@@ -1,0 +1,153 @@
+{
+  "source": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
+  "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+  "models": "era5",
+  "licence": "CC BY 4.0",
+  "retrieved": "2026-12-23",
+  "citation": [
+    "Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/ZENODO.7970649",
+    "Hersbach, H. et al. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society, 146, 1999-2049. https://doi.org/10.1002/qj.3803"
+  ],
+  "radiation_alignment": "shortwave_radiation at timestamp t+1 (preceding-hour mean) is assigned to the hour starting at timestamp t; temperature and wind speed are instantaneous at t",
+  "leap_day": "29 February removed from 2012 and 2016; each year has 8760 hours",
+  "pv_model": "horizontal GHI; cell temperature = T_amb + (45-20)/800 * GHI; efficiency factor 1 - 0.004*(T_cell-25); 14 % system loss (PR 0.86)",
+  "wind_model": "wind_speed_100m at 100 m hub height; cubic ramp from 3 to 12 m/s, rated 12-25 m/s, zero outside 3-25 m/s",
+  "sites": {
+    "puglia": {
+      "name": "Puglia, southern Italy",
+      "typical_year": 2011,
+      "typical_year_rule": "calendar year in 2010-2016 with smallest root-mean-square standardised distance of its 12 monthly PV and 12 monthly wind capacity-factor means to the 2010-2016 monthly means (each feature standardised by its across-year standard deviation in 2010-2016)",
+      "typical_year_distances": {
+        "2010": 0.9624048729313182,
+        "2011": 0.8585543894862676,
+        "2012": 1.126629596104111,
+        "2013": 0.9168582036524587,
+        "2014": 0.9795557731807466,
+        "2015": 1.1713933376026646,
+        "2016": 0.9460687841154836
+      },
+      "latitude_requested": 41.46,
+      "longitude_requested": 15.55,
+      "latitude_returned": 41.5,
+      "longitude_returned": 15.5,
+      "elevation_m": 78.0,
+      "pv_cf_mean": 0.14541125297546387,
+      "wind_cf_mean": 0.10337239503860474,
+      "pv_cf_annual": [
+        0.14158907532691956,
+        0.1457321047782898,
+        0.14867040514945984,
+        0.14760179817676544,
+        0.14333558082580566,
+        0.14518702030181885,
+        0.1440192312002182,
+        0.1513635367155075,
+        0.14002250134944916,
+        0.14659109711647034
+      ],
+      "wind_cf_annual": [
+        0.10382117331027985,
+        0.09386120736598969,
+        0.12086110562086105,
+        0.09923001378774643,
+        0.08969905972480774,
+        0.09337309002876282,
+        0.1038576066493988,
+        0.11771978437900543,
+        0.10010799020528793,
+        0.11119288951158524
+      ]
+    },
+    "inner_mongolia": {
+      "name": "Xilinhot, Inner Mongolia, China",
+      "typical_year": 2016,
+      "typical_year_rule": "calendar year in 2010-2016 with smallest root-mean-square standardised distance of its 12 monthly PV and 12 monthly wind capacity-factor means to the 2010-2016 monthly means (each feature standardised by its across-year standard deviation in 2010-2016)",
+      "typical_year_distances": {
+        "2010": 1.0071212699884864,
+        "2011": 1.047831257924293,
+        "2012": 0.9206694473336569,
+        "2013": 0.9724535412952477,
+        "2014": 1.0924891307336608,
+        "2015": 1.0649591732410906,
+        "2016": 0.8756641706617363
+      },
+      "latitude_requested": 43.93,
+      "longitude_requested": 116.08,
+      "latitude_returned": 44.0,
+      "longitude_returned": 116.0,
+      "elevation_m": 996.0,
+      "pv_cf_mean": 0.15708358585834503,
+      "wind_cf_mean": 0.2200811505317688,
+      "pv_cf_annual": [
+        0.15691833198070526,
+        0.16002698242664337,
+        0.15544871985912323,
+        0.15827488899230957,
+        0.15560169517993927,
+        0.15471407771110535,
+        0.15548251569271088,
+        0.1599334329366684,
+        0.15573689341545105,
+        0.1586982011795044
+      ],
+      "wind_cf_annual": [
+        0.24083730578422546,
+        0.17633816599845886,
+        0.22718416154384613,
+        0.2380770444869995,
+        0.20154550671577454,
+        0.20825932919979095,
+        0.22490069270133972,
+        0.2172931581735611,
+        0.2327680140733719,
+        0.23360809683799744
+      ]
+    },
+    "west_texas": {
+      "name": "Odessa, West Texas, USA",
+      "typical_year": 2013,
+      "typical_year_rule": "calendar year in 2010-2016 with smallest root-mean-square standardised distance of its 12 monthly PV and 12 monthly wind capacity-factor means to the 2010-2016 monthly means (each feature standardised by its across-year standard deviation in 2010-2016)",
+      "typical_year_distances": {
+        "2010": 1.0037610743268444,
+        "2011": 1.219852502737699,
+        "2012": 0.8636607125407556,
+        "2013": 0.826106903823152,
+        "2014": 0.8761090018311749,
+        "2015": 1.1880770472754487,
+        "2016": 0.9470834603918202
+      },
+      "latitude_requested": 31.85,
+      "longitude_requested": -102.37,
+      "latitude_returned": 31.75,
+      "longitude_returned": -102.25,
+      "elevation_m": 890.0,
+      "pv_cf_mean": 0.184587761759758,
+      "wind_cf_mean": 0.3060838580131531,
+      "pv_cf_annual": [
+        0.18184994161128998,
+        0.195262610912323,
+        0.18692521750926971,
+        0.1860715001821518,
+        0.18563519418239594,
+        0.17980335652828217,
+        0.1815391480922699,
+        0.1844310462474823,
+        0.18166296184062958,
+        0.18269668519496918
+      ],
+      "wind_cf_annual": [
+        0.3049612045288086,
+        0.3275461494922638,
+        0.30840426683425903,
+        0.29987290501594543,
+        0.31822046637535095,
+        0.2757602334022522,
+        0.29707878828048706,
+        0.30717548727989197,
+        0.3121658265590668,
+        0.30965304374694824
+      ]
+    }
+  },
+  "typical_year_rule": "calendar year in 2010-2016 whose 12 monthly mean PV and 12 monthly mean wind capacity factors have the smallest RMS distance to the 2010-2016 monthly means, each monthly feature standardised by its across-year standard deviation"
+}

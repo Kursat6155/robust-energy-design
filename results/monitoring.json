@@ -1,0 +1,434 @@
+{
+  "simulated_data_notice": "All monitoring data are SIMULATED synthetic plant data, not real measurements.",
+  "pca": {
+    "n_components": 2,
+    "eigenvalues": [
+      4.729572148400415,
+      1.2530628942244888
+    ],
+    "explained_variance_ratio": [
+      0.7905500025830252,
+      0.20944999741697476
+    ],
+    "representative_t2_limit": 11.010817499152424,
+    "representative_q_limit": 0.08080318151560043,
+    "calibration_far_target_mean": 0.008183333333333332,
+    "calibration_far_achieved_mean": 0.008125,
+    "test_fault_free_far_mean": 0.008391666666666665,
+    "test_fault_free_far_standard_error": 0.00030685559068616223
+  },
+  "univariate_3sigma": {
+    "k_sigma": 3.0,
+    "variables": 6,
+    "validation_far_mean": 0.008183333333333332,
+    "test_fault_free_far_mean": 0.008124999999999999,
+    "test_fault_free_far_standard_error": 0.00031553826065850387
+  },
+  "univariate_3sigma_with_sec": {
+    "variables": 7,
+    "ratio_definition": "1000 * power_mw / h2_flow_kg_h (kWh/kg)",
+    "k_sigma_representative": 3.116605486785927,
+    "k_sigma_calibrated_by_run": [
+      3.116605486785927,
+      3.128846070142065,
+      3.106043109966577,
+      3.1002501742306476,
+      3.1283837366800045,
+      3.090875204986501,
+      3.1335109838436885,
+      3.167077382215912,
+      3.088148832178879,
+      3.123108309088323,
+      3.1198184022990176,
+      3.138251967398438
+    ],
+    "k_sigma_mean": 3.1200766383179985,
+    "calibration_far_achieved_mean": 0.00825,
+    "test_fault_free_far_mean": 0.008216666666666666,
+    "test_fault_free_far_standard_error": 0.0002575623882448364
+  },
+  "repeated_false_alarm_runs": {
+    "n_runs": 12,
+    "validation_samples_per_run": 10000,
+    "test_samples_per_run": 10000,
+    "target_far_on_validation": {
+      "mean": 0.008183333333333332,
+      "standard_error": 0.00025370984779603424,
+      "min": 0.0066,
+      "max": 0.0093,
+      "n_runs": 12
+    },
+    "calibrated_pca_validation_far": {
+      "mean": 0.008125,
+      "standard_error": 0.00025199957912422767,
+      "min": 0.0066,
+      "max": 0.0092,
+      "n_runs": 12
+    },
+    "pca_fault_free_test_far": {
+      "mean": 0.008391666666666665,
+      "standard_error": 0.00030685559068616223,
+      "min": 0.0063,
+      "max": 0.01,
+      "n_runs": 12
+    },
+    "univariate_fault_free_test_far": {
+      "mean": 0.008124999999999999,
+      "standard_error": 0.00031553826065850387,
+      "min": 0.0061,
+      "max": 0.0101,
+      "n_runs": 12
+    },
+    "univariate_with_sec_fault_free_test_far": {
+      "mean": 0.008216666666666666,
+      "standard_error": 0.0002575623882448364,
+      "min": 0.0063,
+      "max": 0.0092,
+      "n_runs": 12
+    },
+    "pca_minus_univariate_test_far": {
+      "mean": 0.00026666666666666684,
+      "standard_error": 0.0004849763089079921,
+      "min": -0.0037999999999999996,
+      "max": 0.0023,
+      "n_runs": 12
+    },
+    "univariate_with_sec_minus_univariate_test_far": {
+      "mean": 9.166666666666648e-05,
+      "standard_error": 0.0002586264222051301,
+      "min": -0.001599999999999999,
+      "max": 0.0015999999999999999,
+      "n_runs": 12
+    },
+    "note": "For each run the PCA union T2/Q limit and the 7-variable 3-sigma threshold were calibrated on that run's fault-free validation sample to match the measured univariate 3-sigma false-alarm rate on the same validation sample; all three were then evaluated on a separate fault-free test sample with standard errors across runs."
+  },
+  "fault_free_definition": {
+    "train_samples": 2000,
+    "validation_samples_per_run": 10000,
+    "test_samples_per_run": 10000,
+    "repeats": 12,
+    "note": "Limits were calibrated on fault-free validation data separate from the fault-free test runs and the faulty runs."
+  },
+  "chance_detection_fault_free": {
+    "note": "Measured on 50 fault-free runs with the same seeds, onset sample, 100-sample window and censoring at 200 samples as the faulty runs.",
+    "pca": {
+      "n_replicates": 50,
+      "onset_sample": 100,
+      "run_length": 300,
+      "window_samples": 100,
+      "detection_rate_within_window": 0.56,
+      "detection_rate_standard_error": 0.07091242083423346,
+      "median_delay_detected_samples": 57.5,
+      "mean_delay_censored_at_end_samples": 99.32,
+      "mean_delay_censored_standard_error": 10.376088681508586
+    },
+    "univariate_3sigma": {
+      "n_replicates": 50,
+      "onset_sample": 100,
+      "run_length": 300,
+      "window_samples": 100,
+      "detection_rate_within_window": 0.62,
+      "detection_rate_standard_error": 0.06934092056863769,
+      "median_delay_detected_samples": 54.5,
+      "mean_delay_censored_at_end_samples": 95.58,
+      "mean_delay_censored_standard_error": 10.454843228799534
+    },
+    "univariate_3sigma_with_sec": {
+      "n_replicates": 50,
+      "onset_sample": 100,
+      "run_length": 300,
+      "window_samples": 100,
+      "detection_rate_within_window": 0.64,
+      "detection_rate_standard_error": 0.06857142857142857,
+      "median_delay_detected_samples": 54.0,
+      "mean_delay_censored_at_end_samples": 90.9,
+      "mean_delay_censored_standard_error": 10.070536941281448
+    }
+  },
+  "faults": {
+    "sensor_bias": {
+      "parameters": {
+        "fault": "bias",
+        "bias_size": 12.0
+      },
+      "pca": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 0.0,
+        "mean_delay_censored_at_end_samples": 0.0,
+        "mean_delay_censored_standard_error": 0.0,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.44,
+          "detection_rate_difference_se": 0.07091242083423346,
+          "censored_delay_difference": -99.32,
+          "censored_delay_difference_se": 10.376088681508586
+        }
+      },
+      "univariate_3sigma": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 0.72,
+        "detection_rate_standard_error": 0.06414269805898185,
+        "median_delay_detected_samples": 33.0,
+        "mean_delay_censored_at_end_samples": 71.98,
+        "mean_delay_censored_standard_error": 9.697527141135579,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.1,
+          "detection_rate_difference_se": 0.04285714285714286,
+          "censored_delay_difference": -23.6,
+          "censored_delay_difference_se": 7.551996627463792
+        }
+      },
+      "univariate_3sigma_with_sec": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 0.0,
+        "mean_delay_censored_at_end_samples": 0.0,
+        "mean_delay_censored_standard_error": 0.0,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.36,
+          "detection_rate_difference_se": 0.06857142857142857,
+          "censored_delay_difference": -90.9,
+          "censored_delay_difference_se": 10.070536941281448
+        }
+      },
+      "chance_level": {
+        "pca": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.56,
+          "detection_rate_standard_error": 0.07091242083423346,
+          "median_delay_detected_samples": 57.5,
+          "mean_delay_censored_at_end_samples": 99.32,
+          "mean_delay_censored_standard_error": 10.376088681508586
+        },
+        "univariate_3sigma": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.62,
+          "detection_rate_standard_error": 0.06934092056863769,
+          "median_delay_detected_samples": 54.5,
+          "mean_delay_censored_at_end_samples": 95.58,
+          "mean_delay_censored_standard_error": 10.454843228799534
+        },
+        "univariate_3sigma_with_sec": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.64,
+          "detection_rate_standard_error": 0.06857142857142857,
+          "median_delay_detected_samples": 54.0,
+          "mean_delay_censored_at_end_samples": 90.9,
+          "mean_delay_censored_standard_error": 10.070536941281448
+        }
+      }
+    },
+    "sensor_drift": {
+      "parameters": {
+        "fault": "drift",
+        "drift_rate": 0.06
+      },
+      "pca": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 3.0,
+        "mean_delay_censored_at_end_samples": 2.58,
+        "mean_delay_censored_standard_error": 0.14023304219209173,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.44,
+          "detection_rate_difference_se": 0.07091242083423346,
+          "censored_delay_difference": -96.74,
+          "censored_delay_difference_se": 10.365437466771532
+        }
+      },
+      "univariate_3sigma": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 16.0,
+        "mean_delay_censored_at_end_samples": 16.32,
+        "mean_delay_censored_standard_error": 0.9753868934103711,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.38,
+          "detection_rate_difference_se": 0.06934092056863769,
+          "censored_delay_difference": -79.26,
+          "censored_delay_difference_se": 10.094282479478679
+        }
+      },
+      "univariate_3sigma_with_sec": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 16.5,
+        "mean_delay_censored_at_end_samples": 16.94,
+        "mean_delay_censored_standard_error": 0.9330266745973578,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.36,
+          "detection_rate_difference_se": 0.06857142857142857,
+          "censored_delay_difference": -73.96,
+          "censored_delay_difference_se": 9.87195408979501
+        }
+      },
+      "chance_level": {
+        "pca": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.56,
+          "detection_rate_standard_error": 0.07091242083423346,
+          "median_delay_detected_samples": 57.5,
+          "mean_delay_censored_at_end_samples": 99.32,
+          "mean_delay_censored_standard_error": 10.376088681508586
+        },
+        "univariate_3sigma": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.62,
+          "detection_rate_standard_error": 0.06934092056863769,
+          "median_delay_detected_samples": 54.5,
+          "mean_delay_censored_at_end_samples": 95.58,
+          "mean_delay_censored_standard_error": 10.454843228799534
+        },
+        "univariate_3sigma_with_sec": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.64,
+          "detection_rate_standard_error": 0.06857142857142857,
+          "median_delay_detected_samples": 54.0,
+          "mean_delay_censored_at_end_samples": 90.9,
+          "mean_delay_censored_standard_error": 10.070536941281448
+        }
+      }
+    },
+    "efficiency_loss": {
+      "parameters": {
+        "fault": "efficiency",
+        "loss_rate": 0.002
+      },
+      "pca": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 7.0,
+        "mean_delay_censored_at_end_samples": 6.96,
+        "mean_delay_censored_standard_error": 0.3193871682853056,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.44,
+          "detection_rate_difference_se": 0.07091242083423346,
+          "censored_delay_difference": -92.36,
+          "censored_delay_difference_se": 10.419673699305559
+        }
+      },
+      "univariate_3sigma": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 34.0,
+        "mean_delay_censored_at_end_samples": 36.2,
+        "mean_delay_censored_standard_error": 2.668026863983714,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.38,
+          "detection_rate_difference_se": 0.06934092056863769,
+          "censored_delay_difference": -59.38,
+          "censored_delay_difference_se": 9.343594990523657
+        }
+      },
+      "univariate_3sigma_with_sec": {
+        "n_replicates": 50,
+        "onset_sample": 100,
+        "run_length": 300,
+        "window_samples": 100,
+        "detection_rate_within_window": 1.0,
+        "detection_rate_standard_error": 0.0,
+        "median_delay_detected_samples": 8.0,
+        "mean_delay_censored_at_end_samples": 7.18,
+        "mean_delay_censored_standard_error": 0.3215904354349882,
+        "paired_vs_chance": {
+          "detection_rate_difference": 0.36,
+          "detection_rate_difference_se": 0.06857142857142857,
+          "censored_delay_difference": -83.72,
+          "censored_delay_difference_se": 9.940764968716708
+        }
+      },
+      "chance_level": {
+        "pca": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.56,
+          "detection_rate_standard_error": 0.07091242083423346,
+          "median_delay_detected_samples": 57.5,
+          "mean_delay_censored_at_end_samples": 99.32,
+          "mean_delay_censored_standard_error": 10.376088681508586
+        },
+        "univariate_3sigma": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.62,
+          "detection_rate_standard_error": 0.06934092056863769,
+          "median_delay_detected_samples": 54.5,
+          "mean_delay_censored_at_end_samples": 95.58,
+          "mean_delay_censored_standard_error": 10.454843228799534
+        },
+        "univariate_3sigma_with_sec": {
+          "n_replicates": 50,
+          "onset_sample": 100,
+          "run_length": 300,
+          "window_samples": 100,
+          "detection_rate_within_window": 0.64,
+          "detection_rate_standard_error": 0.06857142857142857,
+          "median_delay_detected_samples": 54.0,
+          "mean_delay_censored_at_end_samples": 90.9,
+          "mean_delay_censored_standard_error": 10.070536941281448
+        }
+      }
+    }
+  },
+  "equal_false_alarm": {
+    "pca_test_far_mean": 0.008391666666666665,
+    "univariate_test_far_mean": 0.008124999999999999,
+    "univariate_with_sec_test_far_mean": 0.008216666666666666,
+    "absolute_difference_of_means": 0.0002666666666666668,
+    "difference_standard_error": 0.0004849763089079921,
+    "univariate_with_sec_minus_univariate_se": 0.0002586264222051301
+  }
+}

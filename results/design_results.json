@@ -1,0 +1,5233 @@
+{
+  "meta": {
+    "costs": "All cost numbers are ILLUSTRATIVE assumptions, not a forecast.",
+    "dispatch_backend_used": "numba",
+    "penalty_eur_per_kg": 12.0,
+    "base_demand_kg_per_h": 200.0,
+    "design_variable_bounds": {
+      "pv_mw": [
+        0.0,
+        150.0
+      ],
+      "wind_mw": [
+        0.0,
+        100.0
+      ],
+      "battery_mwh": [
+        0.0,
+        300.0
+      ],
+      "electrolyser_mw": [
+        0.0,
+        60.0
+      ],
+      "tank_kg": [
+        0.0,
+        60000.0
+      ]
+    },
+    "base_cost_model": {
+      "pv_capex_eur_per_kw": 650.0,
+      "wind_capex_eur_per_kw": 1200.0,
+      "tank_capex_eur_per_kg": 400.0,
+      "pv_om_fraction": 0.015,
+      "wind_om_fraction": 0.02,
+      "battery_om_fraction": 0.015,
+      "electrolyser_om_fraction": 0.03,
+      "tank_om_fraction": 0.01
+    },
+    "scenario_design": {
+      "optimisation_set": {
+        "n": 1050,
+        "seed": 101,
+        "years": "2010-2016",
+        "sampler": "Latin hypercube, balanced 150 per year"
+      },
+      "validation_set": {
+        "n": 1050,
+        "seed": 303,
+        "years": "2010-2016",
+        "sampler": "Latin hypercube, balanced 150 per year"
+      },
+      "test_set": {
+        "n": 10000,
+        "seed": 2129,
+        "years": "2017-2019",
+        "sampler": "Latin hypercube"
+      },
+      "regret_set": {
+        "n": 70,
+        "seed": 404,
+        "years": "2010-2016",
+        "sampler": "Latin hypercube, balanced 10 per year"
+      },
+      "cvar": "mean of worst ceil(0.1*S) scenarios; alpha=0.90",
+      "paired_comparisons": "common random numbers on each site test set; bootstrap 500 resamples for CVaR difference",
+      "typical_year_rule": "calendar year in 2010-2016 whose 12 monthly mean PV and 12 monthly mean wind capacity factors have the smallest RMS distance to the 2010-2016 monthly means, each monthly feature standardised by its across-year standard deviation",
+      "typical_years": {
+        "puglia": 2011,
+        "inner_mongolia": 2016,
+        "west_texas": 2013
+      }
+    },
+    "optimizer": {
+      "algorithm": "differential evolution current-to-best/1/bin",
+      "budget_candidates_validation": [
+        [
+          20,
+          60
+        ],
+        [
+          24,
+          75
+        ]
+      ],
+      "validation_convergence_check": {
+        "selection_rule": "smallest budget whose validation mean LCOH is within 0.5% relative of the best candidate",
+        "candidates": [
+          {
+            "pop_size": 20,
+            "generations": 60,
+            "pilot_objective_costs": [
+              6.896126484458627,
+              6.8961264834150775
+            ],
+            "validation_mean_lcoh": 6.902722179767235
+          },
+          {
+            "pop_size": 24,
+            "generations": 75,
+            "pilot_objective_costs": [
+              6.896126455783659,
+              6.896126456271314
+            ],
+            "validation_mean_lcoh": 6.902722741388796
+          }
+        ],
+        "chosen_pop_size": 20,
+        "chosen_generations": 60,
+        "elapsed_s": 142.78617215156555
+      },
+      "main_population": 20,
+      "main_generations": 60,
+      "main_seeds": [
+        11,
+        29,
+        47
+      ],
+      "reference_seeds": [
+        11,
+        29,
+        47
+      ],
+      "penalty_seeds": [
+        11,
+        29,
+        47
+      ],
+      "local_polishing": "bounded Nelder-Mead simplex in normalised coordinates after DE, same maxfev=120 for every criterion",
+      "nelder_mead_maxfev": 120,
+      "seed_spread_tolerance_relative": 0.003,
+      "seed_spread_max_relative": 0.0007099005248973726,
+      "budget_escalations": 0,
+      "bound_widening_threshold_fraction": 0.98,
+      "bound_widening_events": [],
+      "equal_candidate_evaluations_for_main_methods": true,
+      "evaluation_budget_note": "All five main criteria use the same population, generation count, seed count, initial Latin-hypercube sampling, Nelder-Mead limit and bounded box. Annual dispatch evaluations differ by scenario-set size: nominal and averaged-year use 1 scenario, expected-cost and CVaR-90 use 1050, min-max regret uses 70.",
+      "reference_optimisation": {
+        "population": 20,
+        "generations": 60,
+        "seeds": [
+          11,
+          29,
+          47
+        ],
+        "scenarios_per_site": 70,
+        "regret_rule": "every reported design is evaluated on the 70 regret scenarios against the best cost found by separate reference runs; negative regret raises an error"
+      }
+    },
+    "single_year_luck": {
+      "years": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "note": "Nominal design optimised separately for each real calendar year 2010-2016 with central inputs, then evaluated on the 2017-2019 test scenarios."
+    },
+    "tail_convergence": {
+      "note": "CVaR-90 design optimised on the first n scenarios of the optimisation set and evaluated on the separate 1,050-scenario validation set.",
+      "sites": {
+        "puglia": {
+          "site": "puglia",
+          "sizes": [
+            70,
+            140,
+            350,
+            1050
+          ],
+          "seeds": [
+            11,
+            29,
+            47
+          ],
+          "rows": [
+            {
+              "n_optimisation_scenarios": 70,
+              "validation_cvar90_by_seed": [
+                8.088918447310341,
+                8.088914813365816,
+                8.088930041708924
+              ],
+              "validation_cvar90_mean": 8.088921100795028,
+              "validation_cvar90_standard_error": 4.5918893781314504e-06,
+              "validation_cvar90_min": 8.088914813365816,
+              "validation_cvar90_max": 8.088930041708924,
+              "training_objective_by_seed": [
+                8.06378799036715,
+                8.063788601688987,
+                8.063788100068773
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 140,
+              "validation_cvar90_by_seed": [
+                8.09365479265919,
+                8.093666256835276,
+                8.093686091083265
+              ],
+              "validation_cvar90_mean": 8.093669046859242,
+              "validation_cvar90_standard_error": 9.142137107871414e-06,
+              "validation_cvar90_min": 8.09365479265919,
+              "validation_cvar90_max": 8.093686091083265,
+              "training_objective_by_seed": [
+                8.107893301308957,
+                8.10789402831673,
+                8.107893780249533
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 350,
+              "validation_cvar90_by_seed": [
+                8.078846846197644,
+                8.078842462413279,
+                8.078840571950257
+              ],
+              "validation_cvar90_mean": 8.078843293520393,
+              "validation_cvar90_standard_error": 1.8582787146111613e-06,
+              "validation_cvar90_min": 8.078840571950257,
+              "validation_cvar90_max": 8.078846846197644,
+              "training_objective_by_seed": [
+                8.028531951137335,
+                8.028531905075345,
+                8.028531918236705
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 1050,
+              "validation_cvar90_by_seed": [
+                8.07858352017189,
+                8.078586017114384,
+                8.078581872586732
+              ],
+              "validation_cvar90_mean": 8.078583803291002,
+              "validation_cvar90_standard_error": 1.2047675695058168e-06,
+              "validation_cvar90_min": 8.078581872586732,
+              "validation_cvar90_max": 8.078586017114384,
+              "training_objective_by_seed": [
+                8.094137132495687,
+                8.094137150900313,
+                8.094137136381793
+              ]
+            }
+          ],
+          "elapsed_s": 322.6700367927551
+        },
+        "inner_mongolia": {
+          "site": "inner_mongolia",
+          "sizes": [
+            70,
+            140,
+            350,
+            1050
+          ],
+          "seeds": [
+            11,
+            29,
+            47
+          ],
+          "rows": [
+            {
+              "n_optimisation_scenarios": 70,
+              "validation_cvar90_by_seed": [
+                7.039687790785589,
+                7.039818047012432,
+                7.039550245030323
+              ],
+              "validation_cvar90_mean": 7.039685360942781,
+              "validation_cvar90_standard_error": 7.731731911918792e-05,
+              "validation_cvar90_min": 7.039550245030323,
+              "validation_cvar90_max": 7.039818047012432,
+              "training_objective_by_seed": [
+                6.952506404851435,
+                6.952506907858121,
+                6.952506698025451
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 140,
+              "validation_cvar90_by_seed": [
+                7.0280676485939475,
+                7.028108054382217,
+                7.028054409463284
+              ],
+              "validation_cvar90_mean": 7.028076704146483,
+              "validation_cvar90_standard_error": 1.6134296861457205e-05,
+              "validation_cvar90_min": 7.028054409463284,
+              "validation_cvar90_max": 7.028108054382217,
+              "training_objective_by_seed": [
+                7.027042544527478,
+                7.027042901343458,
+                7.027041541633174
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 350,
+              "validation_cvar90_by_seed": [
+                7.025995925970574,
+                7.026053544775971,
+                7.0259868890316035
+              ],
+              "validation_cvar90_mean": 7.02601211992605,
+              "validation_cvar90_standard_error": 2.0876064521819746e-05,
+              "validation_cvar90_min": 7.0259868890316035,
+              "validation_cvar90_max": 7.026053544775971,
+              "training_objective_by_seed": [
+                7.018578183444508,
+                7.018580221356598,
+                7.018578012708978
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 1050,
+              "validation_cvar90_by_seed": [
+                7.024221172577368,
+                7.02424988822166,
+                7.024177808862618
+              ],
+              "validation_cvar90_mean": 7.024216289887215,
+              "validation_cvar90_standard_error": 2.0950250573953677e-05,
+              "validation_cvar90_min": 7.024177808862618,
+              "validation_cvar90_max": 7.02424988822166,
+              "training_objective_by_seed": [
+                7.053444105170133,
+                7.053444311660162,
+                7.053444426054038
+              ]
+            }
+          ],
+          "elapsed_s": 354.097097158432
+        },
+        "west_texas": {
+          "site": "west_texas",
+          "sizes": [
+            70,
+            140,
+            350,
+            1050
+          ],
+          "seeds": [
+            11,
+            29,
+            47
+          ],
+          "rows": [
+            {
+              "n_optimisation_scenarios": 70,
+              "validation_cvar90_by_seed": [
+                5.828582739626605,
+                5.828589136078944,
+                5.828561983146446
+              ],
+              "validation_cvar90_mean": 5.828577952950664,
+              "validation_cvar90_standard_error": 8.195621508437712e-06,
+              "validation_cvar90_min": 5.828561983146446,
+              "validation_cvar90_max": 5.828589136078944,
+              "training_objective_by_seed": [
+                5.71361132503516,
+                5.713609620693679,
+                5.713610534950814
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 140,
+              "validation_cvar90_by_seed": [
+                5.8418897640895855,
+                5.841854478290831,
+                5.841748190096352
+              ],
+              "validation_cvar90_mean": 5.841830810825589,
+              "validation_cvar90_standard_error": 4.2547661797226176e-05,
+              "validation_cvar90_min": 5.841748190096352,
+              "validation_cvar90_max": 5.8418897640895855,
+              "training_objective_by_seed": [
+                5.832844676724814,
+                5.832844677138859,
+                5.832848414164157
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 350,
+              "validation_cvar90_by_seed": [
+                5.826254364019711,
+                5.826179347764626,
+                5.826252696273806
+              ],
+              "validation_cvar90_mean": 5.826228802686047,
+              "validation_cvar90_standard_error": 2.4732146986766372e-05,
+              "validation_cvar90_min": 5.826179347764626,
+              "validation_cvar90_max": 5.826254364019711,
+              "training_objective_by_seed": [
+                5.8115146152201325,
+                5.811514594658192,
+                5.811514519582177
+              ]
+            },
+            {
+              "n_optimisation_scenarios": 1050,
+              "validation_cvar90_by_seed": [
+                5.82316061851188,
+                5.823186490933114,
+                5.823185290890251
+              ],
+              "validation_cvar90_mean": 5.823177466778415,
+              "validation_cvar90_standard_error": 8.43125316218084e-06,
+              "validation_cvar90_min": 5.82316061851188,
+              "validation_cvar90_max": 5.823186490933114,
+              "training_objective_by_seed": [
+                5.802521415437581,
+                5.802520336095249,
+                5.802520273062851
+              ]
+            }
+          ],
+          "elapsed_s": 321.96557688713074
+        }
+      }
+    },
+    "weather": {
+      "source": "Open-Meteo Historical Weather API (ERA5 reanalysis), CC BY 4.0",
+      "metadata": {
+        "source": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
+        "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "models": "era5",
+        "licence": "CC BY 4.0",
+        "retrieved": "2026-12-23",
+        "citation": [
+          "Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/ZENODO.7970649",
+          "Hersbach, H. et al. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society, 146, 1999-2049. https://doi.org/10.1002/qj.3803"
+        ],
+        "radiation_alignment": "shortwave_radiation at timestamp t+1 (preceding-hour mean) is assigned to the hour starting at timestamp t; temperature and wind speed are instantaneous at t",
+        "leap_day": "29 February removed from 2012 and 2016; each year has 8760 hours",
+        "pv_model": "horizontal GHI; cell temperature = T_amb + (45-20)/800 * GHI; efficiency factor 1 - 0.004*(T_cell-25); 14 % system loss (PR 0.86)",
+        "wind_model": "wind_speed_100m at 100 m hub height; cubic ramp from 3 to 12 m/s, rated 12-25 m/s, zero outside 3-25 m/s",
+        "sites": {
+          "puglia": {
+            "name": "Puglia, southern Italy",
+            "typical_year": 2011,
+            "typical_year_rule": "calendar year in 2010-2016 with smallest root-mean-square standardised distance of its 12 monthly PV and 12 monthly wind capacity-factor means to the 2010-2016 monthly means (each feature standardised by its across-year standard deviation in 2010-2016)",
+            "typical_year_distances": {
+              "2010": 0.9624048729313182,
+              "2011": 0.8585543894862676,
+              "2012": 1.126629596104111,
+              "2013": 0.9168582036524587,
+              "2014": 0.9795557731807466,
+              "2015": 1.1713933376026646,
+              "2016": 0.9460687841154836
+            },
+            "latitude_requested": 41.46,
+            "longitude_requested": 15.55,
+            "latitude_returned": 41.5,
+            "longitude_returned": 15.5,
+            "elevation_m": 78.0,
+            "pv_cf_mean": 0.14541125297546387,
+            "wind_cf_mean": 0.10337239503860474,
+            "pv_cf_annual": [
+              0.14158907532691956,
+              0.1457321047782898,
+              0.14867040514945984,
+              0.14760179817676544,
+              0.14333558082580566,
+              0.14518702030181885,
+              0.1440192312002182,
+              0.1513635367155075,
+              0.14002250134944916,
+              0.14659109711647034
+            ],
+            "wind_cf_annual": [
+              0.10382117331027985,
+              0.09386120736598969,
+              0.12086110562086105,
+              0.09923001378774643,
+              0.08969905972480774,
+              0.09337309002876282,
+              0.1038576066493988,
+              0.11771978437900543,
+              0.10010799020528793,
+              0.11119288951158524
+            ]
+          },
+          "inner_mongolia": {
+            "name": "Xilinhot, Inner Mongolia, China",
+            "typical_year": 2016,
+            "typical_year_rule": "calendar year in 2010-2016 with smallest root-mean-square standardised distance of its 12 monthly PV and 12 monthly wind capacity-factor means to the 2010-2016 monthly means (each feature standardised by its across-year standard deviation in 2010-2016)",
+            "typical_year_distances": {
+              "2010": 1.0071212699884864,
+              "2011": 1.047831257924293,
+              "2012": 0.9206694473336569,
+              "2013": 0.9724535412952477,
+              "2014": 1.0924891307336608,
+              "2015": 1.0649591732410906,
+              "2016": 0.8756641706617363
+            },
+            "latitude_requested": 43.93,
+            "longitude_requested": 116.08,
+            "latitude_returned": 44.0,
+            "longitude_returned": 116.0,
+            "elevation_m": 996.0,
+            "pv_cf_mean": 0.15708358585834503,
+            "wind_cf_mean": 0.2200811505317688,
+            "pv_cf_annual": [
+              0.15691833198070526,
+              0.16002698242664337,
+              0.15544871985912323,
+              0.15827488899230957,
+              0.15560169517993927,
+              0.15471407771110535,
+              0.15548251569271088,
+              0.1599334329366684,
+              0.15573689341545105,
+              0.1586982011795044
+            ],
+            "wind_cf_annual": [
+              0.24083730578422546,
+              0.17633816599845886,
+              0.22718416154384613,
+              0.2380770444869995,
+              0.20154550671577454,
+              0.20825932919979095,
+              0.22490069270133972,
+              0.2172931581735611,
+              0.2327680140733719,
+              0.23360809683799744
+            ]
+          },
+          "west_texas": {
+            "name": "Odessa, West Texas, USA",
+            "typical_year": 2013,
+            "typical_year_rule": "calendar year in 2010-2016 with smallest root-mean-square standardised distance of its 12 monthly PV and 12 monthly wind capacity-factor means to the 2010-2016 monthly means (each feature standardised by its across-year standard deviation in 2010-2016)",
+            "typical_year_distances": {
+              "2010": 1.0037610743268444,
+              "2011": 1.219852502737699,
+              "2012": 0.8636607125407556,
+              "2013": 0.826106903823152,
+              "2014": 0.8761090018311749,
+              "2015": 1.1880770472754487,
+              "2016": 0.9470834603918202
+            },
+            "latitude_requested": 31.85,
+            "longitude_requested": -102.37,
+            "latitude_returned": 31.75,
+            "longitude_returned": -102.25,
+            "elevation_m": 890.0,
+            "pv_cf_mean": 0.184587761759758,
+            "wind_cf_mean": 0.3060838580131531,
+            "pv_cf_annual": [
+              0.18184994161128998,
+              0.195262610912323,
+              0.18692521750926971,
+              0.1860715001821518,
+              0.18563519418239594,
+              0.17980335652828217,
+              0.1815391480922699,
+              0.1844310462474823,
+              0.18166296184062958,
+              0.18269668519496918
+            ],
+            "wind_cf_annual": [
+              0.3049612045288086,
+              0.3275461494922638,
+              0.30840426683425903,
+              0.29987290501594543,
+              0.31822046637535095,
+              0.2757602334022522,
+              0.29707878828048706,
+              0.30717548727989197,
+              0.3121658265590668,
+              0.30965304374694824
+            ]
+          }
+        },
+        "typical_year_rule": "calendar year in 2010-2016 whose 12 monthly mean PV and 12 monthly mean wind capacity factors have the smallest RMS distance to the 2010-2016 monthly means, each monthly feature standardised by its across-year standard deviation"
+      }
+    },
+    "uncertainties": [
+      {
+        "name": "renewable_capex_mult",
+        "label": "Renewable capex multiplier",
+        "kind": "triangular",
+        "parameters": [
+          0.8,
+          1.0,
+          1.3
+        ],
+        "central": 1.0,
+        "unit": "-",
+        "reason": "Assumption: -20 % to +30 % around illustrative PV and wind capex."
+      },
+      {
+        "name": "battery_capex",
+        "label": "Battery capex",
+        "kind": "triangular",
+        "parameters": [
+          180.0,
+          250.0,
+          350.0
+        ],
+        "central": 250.0,
+        "unit": "EUR/kWh",
+        "reason": "Assumption: illustrative battery capital cost range."
+      },
+      {
+        "name": "electrolyser_capex",
+        "label": "Electrolyser capex",
+        "kind": "triangular",
+        "parameters": [
+          400.0,
+          600.0,
+          900.0
+        ],
+        "central": 600.0,
+        "unit": "EUR/kW",
+        "reason": "Assumption: illustrative electrolyser capital cost range."
+      },
+      {
+        "name": "discount_rate",
+        "label": "Discount rate",
+        "kind": "triangular",
+        "parameters": [
+          0.04,
+          0.06,
+          0.1
+        ],
+        "central": 0.06,
+        "unit": "1/yr",
+        "reason": "Assumption: illustrative weighted average cost of capital range."
+      },
+      {
+        "name": "lifetime",
+        "label": "Project lifetime",
+        "kind": "triangular",
+        "parameters": [
+          15.0,
+          20.0,
+          30.0
+        ],
+        "central": 20.0,
+        "unit": "yr",
+        "reason": "Assumption: illustrative project economic lifetime range."
+      },
+      {
+        "name": "sec",
+        "label": "Electrolyser SEC",
+        "kind": "triangular",
+        "parameters": [
+          45.0,
+          50.0,
+          58.0
+        ],
+        "central": 50.0,
+        "unit": "kWh/kg",
+        "reason": "Assumption: illustrative electrolyser specific consumption range."
+      },
+      {
+        "name": "degradation",
+        "label": "Electrolyser degradation",
+        "kind": "triangular",
+        "parameters": [
+          0.002,
+          0.004,
+          0.008
+        ],
+        "central": 0.004,
+        "unit": "1/yr",
+        "reason": "Assumption: illustrative stack degradation range."
+      },
+      {
+        "name": "battery_eff_rt",
+        "label": "Battery round-trip efficiency",
+        "kind": "triangular",
+        "parameters": [
+          0.85,
+          0.9,
+          0.95
+        ],
+        "central": 0.9,
+        "unit": "-",
+        "reason": "Assumption: illustrative battery round-trip efficiency range."
+      },
+      {
+        "name": "pv_bias",
+        "label": "PV model bias",
+        "kind": "normal_truncated",
+        "parameters": [
+          1.0,
+          0.06,
+          0.85,
+          1.15
+        ],
+        "central": 1.0,
+        "unit": "-",
+        "reason": "Assumption: PV yield model bias, truncated normal 6 % standard deviation."
+      },
+      {
+        "name": "wind_bias",
+        "label": "Wind model bias",
+        "kind": "normal_truncated",
+        "parameters": [
+          1.0,
+          0.1,
+          0.75,
+          1.25
+        ],
+        "central": 1.0,
+        "unit": "-",
+        "reason": "Assumption: wind yield model bias, truncated normal 10 % standard deviation."
+      },
+      {
+        "name": "demand_level",
+        "label": "Demand level",
+        "kind": "triangular",
+        "parameters": [
+          0.85,
+          1.0,
+          1.15
+        ],
+        "central": 1.0,
+        "unit": "-",
+        "reason": "Assumption: illustrative hydrogen demand uncertainty of +/- 15 %."
+      }
+    ],
+    "averaged_year_vs_typical_year": {
+      "puglia": {
+        "typical_year": 2011,
+        "averaging_effect": {
+          "nominal_lcoh_under_averaged_year": 6.296646330498212,
+          "averaged_year_optimum_lcoh_under_averaged_year": 6.26393715964297,
+          "apparent_benefit_of_averaged_year_optimum": 0.03270917085524161,
+          "actual_test_mean_benefit_of_averaged_year_optimum": -0.04089163361329984,
+          "apparent_minus_actual_benefit": 0.07360080446854145,
+          "nominal_lcoh_under_typical_year": 6.483093501921285,
+          "averaged_year_optimum_lcoh_under_typical_year": 6.518476463408845,
+          "averaged_year_optimum_test_mean_minus_nominal": 0.04089163361329984,
+          "averaged_year_optimum_test_cvar90_minus_nominal": 0.05383615996709601,
+          "robust_benefit_if_baseline_were_averaged_year": {
+            "expected": {
+              "true_benefit_mean_vs_typical_year_nominal": 0.004270687837219178,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.045162321450519016,
+              "averaging_only_overstatement_mean": 0.04089163361329984,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.008519983591209979,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.06235614355830599,
+              "averaging_only_overstatement_cvar90": 0.05383615996709601
+            },
+            "cvar90": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.009712333003545126,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.031179300609754712,
+              "averaging_only_overstatement_mean": 0.04089163361329984,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.03666923992819093,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.09050539989528694,
+              "averaging_only_overstatement_cvar90": 0.05383615996709601
+            },
+            "minmax_regret": {
+              "true_benefit_mean_vs_typical_year_nominal": 0.011483165060512945,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.052374798673812784,
+              "averaging_only_overstatement_mean": 0.04089163361329984,
+              "true_benefit_cvar90_vs_typical_year_nominal": -0.05348665624663873,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.0003495037204572782,
+              "averaging_only_overstatement_cvar90": 0.05383615996709601
+            }
+          }
+        }
+      },
+      "inner_mongolia": {
+        "typical_year": 2016,
+        "averaging_effect": {
+          "nominal_lcoh_under_averaged_year": 4.985304159949019,
+          "averaged_year_optimum_lcoh_under_averaged_year": 4.772462974675719,
+          "apparent_benefit_of_averaged_year_optimum": 0.21284118527329987,
+          "actual_test_mean_benefit_of_averaged_year_optimum": -0.2723411531076092,
+          "apparent_minus_actual_benefit": 0.4851823383809091,
+          "nominal_lcoh_under_typical_year": 5.266176497455584,
+          "averaged_year_optimum_lcoh_under_typical_year": 5.595584561423033,
+          "averaged_year_optimum_test_mean_minus_nominal": 0.2723411531076092,
+          "averaged_year_optimum_test_cvar90_minus_nominal": 0.30903294141119364,
+          "robust_benefit_if_baseline_were_averaged_year": {
+            "expected": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.0014619867372429596,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.27087916637036624,
+              "averaging_only_overstatement_mean": 0.2723411531076092,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.02997556145563074,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.3390085028668244,
+              "averaging_only_overstatement_cvar90": 0.30903294141119364
+            },
+            "cvar90": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.043564321912740844,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.22877683119486836,
+              "averaging_only_overstatement_mean": 0.2723411531076092,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.013916481999536323,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.32294942341072996,
+              "averaging_only_overstatement_cvar90": 0.30903294141119364
+            },
+            "minmax_regret": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.032630069960889685,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.23971108314671952,
+              "averaging_only_overstatement_mean": 0.2723411531076092,
+              "true_benefit_cvar90_vs_typical_year_nominal": -0.012468405318383446,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.2965645360928102,
+              "averaging_only_overstatement_cvar90": 0.30903294141119364
+            }
+          }
+        }
+      },
+      "west_texas": {
+        "typical_year": 2013,
+        "averaging_effect": {
+          "nominal_lcoh_under_averaged_year": 3.9404007739248113,
+          "averaged_year_optimum_lcoh_under_averaged_year": 3.7612355677602403,
+          "apparent_benefit_of_averaged_year_optimum": 0.179165206164571,
+          "actual_test_mean_benefit_of_averaged_year_optimum": -0.48904368563459677,
+          "apparent_minus_actual_benefit": 0.6682088917991678,
+          "nominal_lcoh_under_typical_year": 4.351744366680985,
+          "averaged_year_optimum_lcoh_under_typical_year": 4.874625351143565,
+          "averaged_year_optimum_test_mean_minus_nominal": 0.48904368563459677,
+          "averaged_year_optimum_test_cvar90_minus_nominal": 0.5560808901870162,
+          "robust_benefit_if_baseline_were_averaged_year": {
+            "expected": {
+              "true_benefit_mean_vs_typical_year_nominal": 0.002418703461444238,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.491462389096041,
+              "averaging_only_overstatement_mean": 0.48904368563459677,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.006940918653397077,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.5630218088404133,
+              "averaging_only_overstatement_cvar90": 0.5560808901870162
+            },
+            "cvar90": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.003135068217032355,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.4859086174175644,
+              "averaging_only_overstatement_mean": 0.48904368563459677,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.005835833332055174,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.5619167235190714,
+              "averaging_only_overstatement_cvar90": 0.5560808901870162
+            },
+            "minmax_regret": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.05136006372048829,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.4376836219141085,
+              "averaging_only_overstatement_mean": 0.48904368563459677,
+              "true_benefit_cvar90_vs_typical_year_nominal": -0.05902652771208228,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.49705436247493395,
+              "averaging_only_overstatement_cvar90": 0.5560808901870162
+            }
+          }
+        }
+      }
+    },
+    "key_figure": {
+      "puglia": {
+        "best_mean_design": "minmax_regret",
+        "best_cvar90_design": "cvar90",
+        "designs": {
+          "averaged_year": {
+            "test_mean": 6.875196234343623,
+            "extra_mean_vs_best": 0.05237479867381403,
+            "extra_mean_se": 0.0005837527619217238,
+            "test_cvar90": 8.112692529531035,
+            "extra_cvar90_vs_best": 0.09050539989528694,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.09050539989528694,
+              "se": 0.0029102093426059857,
+              "ci95_low": 0.08458599535963067,
+              "ci95_high": 0.09585144007128585
+            },
+            "extra_cvar90_se": 0.0029102093426059857
+          },
+          "worst_single_year": {
+            "test_mean": 6.852917668146038,
+            "extra_mean_vs_best": 0.030096232476227988,
+            "extra_mean_se": 0.0004390552990161591,
+            "test_cvar90": 8.114470813532112,
+            "extra_cvar90_vs_best": 0.09228368389636366,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.09228368389636366,
+              "se": 0.003823516313064812,
+              "ci95_low": 0.08456968079045937,
+              "ci95_high": 0.09976479205412297
+            },
+            "extra_cvar90_se": 0.003823516313064812
+          },
+          "nominal": {
+            "test_mean": 6.834304600730323,
+            "extra_mean_vs_best": 0.011483165060512194,
+            "extra_mean_se": 0.000593240186024833,
+            "test_cvar90": 8.058856369563939,
+            "extra_cvar90_vs_best": 0.03666923992819093,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.03666923992819093,
+              "se": 0.002455796479767562,
+              "ci95_low": 0.031872148836347945,
+              "ci95_high": 0.0411967620299062
+            },
+            "extra_cvar90_se": 0.002455796479767562
+          },
+          "expected": {
+            "test_mean": 6.830033912893104,
+            "extra_mean_vs_best": 0.007212477223293989,
+            "extra_mean_se": 0.0006020010056384292,
+            "test_cvar90": 8.050336385972729,
+            "extra_cvar90_vs_best": 0.028149256336980955,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.028149256336980955,
+              "se": 0.0024521446986549007,
+              "ci95_low": 0.023464931043642424,
+              "ci95_high": 0.03293794372752363
+            },
+            "extra_cvar90_se": 0.0024521446986549007
+          },
+          "cvar90": {
+            "test_mean": 6.844016933733868,
+            "extra_mean_vs_best": 0.021195498064058016,
+            "extra_mean_se": 0.0011399956349112215,
+            "test_cvar90": 8.022187129635748,
+            "extra_cvar90_vs_best": 0.0,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.0,
+              "se": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "extra_cvar90_se": 0.0
+          },
+          "minmax_regret": {
+            "test_mean": 6.82282143566981,
+            "extra_mean_vs_best": 0.0,
+            "extra_mean_se": 0.0,
+            "test_cvar90": 8.112343025810578,
+            "extra_cvar90_vs_best": 0.09015589617482966,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.09015589617482966,
+              "se": 0.0036943825208895064,
+              "ci95_low": 0.08297201179635239,
+              "ci95_high": 0.09747518924923008
+            },
+            "extra_cvar90_se": 0.0036943825208895064
+          }
+        }
+      },
+      "inner_mongolia": {
+        "best_mean_design": "nominal",
+        "best_cvar90_design": "expected",
+        "designs": {
+          "averaged_year": {
+            "test_mean": 5.8082295743447405,
+            "extra_mean_vs_best": 0.27234115310760937,
+            "extra_mean_se": 0.001170317144726399,
+            "test_cvar90": 7.134274618855432,
+            "extra_cvar90_vs_best": 0.3390085028668244,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.3390085028668244,
+              "se": 0.00409494456726418,
+              "ci95_low": 0.330151915022491,
+              "ci95_high": 0.34675716493358133
+            },
+            "extra_cvar90_se": 0.00409494456726418
+          },
+          "worst_single_year": {
+            "test_mean": 5.607682883476153,
+            "extra_mean_vs_best": 0.07179446223902185,
+            "extra_mean_se": 0.0008923828217009717,
+            "test_cvar90": 6.843344079728275,
+            "extra_cvar90_vs_best": 0.048077963739666885,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.048077963739666885,
+              "se": 0.0015019107869378187,
+              "ci95_low": 0.04527952601368734,
+              "ci95_high": 0.05110038560335832
+            },
+            "extra_cvar90_se": 0.0015019107869378187
+          },
+          "nominal": {
+            "test_mean": 5.535888421237131,
+            "extra_mean_vs_best": 0.0,
+            "extra_mean_se": 0.0,
+            "test_cvar90": 6.825241677444239,
+            "extra_cvar90_vs_best": 0.02997556145563074,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.02997556145563074,
+              "se": 0.0015463419852100634,
+              "ci95_low": 0.026890962437902698,
+              "ci95_high": 0.03280654867364905
+            },
+            "extra_cvar90_se": 0.0015463419852100634
+          },
+          "expected": {
+            "test_mean": 5.537350407974374,
+            "extra_mean_vs_best": 0.0014619867372433512,
+            "extra_mean_se": 0.00046906906578952863,
+            "test_cvar90": 6.795266115988608,
+            "extra_cvar90_vs_best": 0.0,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.0,
+              "se": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "extra_cvar90_se": 0.0
+          },
+          "cvar90": {
+            "test_mean": 5.579452743149872,
+            "extra_mean_vs_best": 0.043564321912740886,
+            "extra_mean_se": 0.0009476570316166711,
+            "test_cvar90": 6.811325195444702,
+            "extra_cvar90_vs_best": 0.016059079456094416,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.016059079456094416,
+              "se": 0.0016305139821510902,
+              "ci95_low": 0.013046993566456866,
+              "ci95_high": 0.019289269903714042
+            },
+            "extra_cvar90_se": 0.0016305139821510902
+          },
+          "minmax_regret": {
+            "test_mean": 5.568518491198021,
+            "extra_mean_vs_best": 0.03263006996088842,
+            "extra_mean_se": 0.0006912637666476272,
+            "test_cvar90": 6.837710082762622,
+            "extra_cvar90_vs_best": 0.042443966774014186,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.042443966774014186,
+              "se": 0.003054987300767966,
+              "ci95_low": 0.036427775514896885,
+              "ci95_high": 0.048001294436386586
+            },
+            "extra_cvar90_se": 0.003054987300767966
+          }
+        }
+      },
+      "west_texas": {
+        "best_mean_design": "expected",
+        "best_cvar90_design": "expected",
+        "designs": {
+          "averaged_year": {
+            "test_mean": 5.156829053151184,
+            "extra_mean_vs_best": 0.49146238909604073,
+            "extra_mean_se": 0.002476081725676831,
+            "test_cvar90": 6.35092510483155,
+            "extra_cvar90_vs_best": 0.5630218088404133,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.5630218088404133,
+              "se": 0.006982344938680469,
+              "ci95_low": 0.5487918455024688,
+              "ci95_high": 0.5763367730048528
+            },
+            "extra_cvar90_se": 0.006982344938680469
+          },
+          "worst_single_year": {
+            "test_mean": 4.7248679607092265,
+            "extra_mean_vs_best": 0.05950129665408321,
+            "extra_mean_se": 0.0006348570885611753,
+            "test_cvar90": 5.8714915057231245,
+            "extra_cvar90_vs_best": 0.083588209731988,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.083588209731988,
+              "se": 0.0018654876991720851,
+              "ci95_low": 0.07982927067132099,
+              "ci95_high": 0.08700264871582912
+            },
+            "extra_cvar90_se": 0.0018654876991720851
+          },
+          "nominal": {
+            "test_mean": 4.667785367516587,
+            "extra_mean_vs_best": 0.002418703461444141,
+            "extra_mean_se": 0.0002053185283547756,
+            "test_cvar90": 5.794844214644534,
+            "extra_cvar90_vs_best": 0.006940918653397077,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.006940918653397077,
+              "se": 0.0006557676586612718,
+              "ci95_low": 0.005572062288761681,
+              "ci95_high": 0.008099746342089275
+            },
+            "extra_cvar90_se": 0.0006557676586612718
+          },
+          "expected": {
+            "test_mean": 4.665366664055143,
+            "extra_mean_vs_best": 0.0,
+            "extra_mean_se": 0.0,
+            "test_cvar90": 5.7879032959911365,
+            "extra_cvar90_vs_best": 0.0,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.0,
+              "se": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "extra_cvar90_se": 0.0
+          },
+          "cvar90": {
+            "test_mean": 4.67092043573362,
+            "extra_mean_vs_best": 0.005553771678476253,
+            "extra_mean_se": 0.00020036891028524896,
+            "test_cvar90": 5.789008381312478,
+            "extra_cvar90_vs_best": 0.0011050853213419032,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.0011050853213419032,
+              "se": 0.0006545070835497559,
+              "ci95_low": -0.00017578336103054592,
+              "ci95_high": 0.002360730858809501
+            },
+            "extra_cvar90_se": 0.0006545070835497559
+          },
+          "minmax_regret": {
+            "test_mean": 4.7191454312370755,
+            "extra_mean_vs_best": 0.053778767181932106,
+            "extra_mean_se": 0.0007983825054665946,
+            "test_cvar90": 5.853870742356616,
+            "extra_cvar90_vs_best": 0.06596744636547935,
+            "extra_cvar90_bootstrap": {
+              "diff_eur_per_kg": 0.06596744636547935,
+              "se": 0.0034165218747437527,
+              "ci95_low": 0.05920897813879318,
+              "ci95_high": 0.07231105951160045
+            },
+            "extra_cvar90_se": 0.0034165218747437527
+          }
+        }
+      }
+    },
+    "min_regret_over_designs": 0.00027665357771144983
+  },
+  "sites": {
+    "puglia": {
+      "label": "Puglia, Italy",
+      "typical_year": 2011,
+      "optimizer": {
+        "nominal": {
+          "best_cost": 6.483093501921285,
+          "best_seed": 47,
+          "design": {
+            "pv_mw": 77.58509382123935,
+            "wind_mw": 2.8198482552790824e-05,
+            "battery_mwh": 2.169176887353171e-08,
+            "electrolyser_mw": 28.970444854016616,
+            "tank_kg": 4226.881925013553
+          },
+          "spread": {
+            "seed_costs": [
+              6.483093846224986,
+              6.483095208063581,
+              6.483093501921285
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 77.59353384397023,
+                "wind_mw": 5.286856236637688e-05,
+                "battery_mwh": 7.772825908003142e-05,
+                "electrolyser_mw": 28.968076514533536,
+                "tank_kg": 4226.6892121165365
+              },
+              {
+                "pv_mw": 77.58686810570417,
+                "wind_mw": 0.0,
+                "battery_mwh": 3.53504414553608e-05,
+                "electrolyser_mw": 28.968745931505847,
+                "tank_kg": 4226.915588764208
+              },
+              {
+                "pv_mw": 77.58509382123935,
+                "wind_mw": 2.8198482552790824e-05,
+                "battery_mwh": 2.169176887353171e-08,
+                "electrolyser_mw": 28.970444854016616,
+                "tank_kg": 4226.881925013553
+              }
+            ],
+            "cost_spread": 1.7061422958875028e-06,
+            "relative_cost_spread": 2.631679020997242e-07,
+            "design_range": {
+              "pv_mw": 0.008440022730880514,
+              "wind_mw": 5.286856236637688e-05,
+              "battery_mwh": 7.77065673111579e-05,
+              "electrolyser_mw": 0.0023683394830804616,
+              "tank_kg": 0.22637664767171373
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 5.6266818205870095e-05,
+              "wind_mw": 5.286856236637687e-07,
+              "battery_mwh": 2.59021891037193e-07,
+              "electrolyser_mw": 3.9472324718007695e-05,
+              "tank_kg": 3.7729441278618954e-06
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.00010878407584744082,
+              "wind_mw": 1.8748726023608118,
+              "battery_mwh": 3582.3066235034166,
+              "electrolyser_mw": 8.175019386186963e-05,
+              "tank_kg": 5.3556416215952823e-05
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "wind_mw",
+            "battery_mwh"
+          ]
+        },
+        "averaged_year": {
+          "best_cost": 6.26393715964297,
+          "best_seed": 47,
+          "design": {
+            "pv_mw": 81.36674348655754,
+            "wind_mw": 1.569457038148576e-05,
+            "battery_mwh": 1.4913566296838056e-06,
+            "electrolyser_mw": 28.181917620929458,
+            "tank_kg": 2747.2240773511435
+          },
+          "spread": {
+            "seed_costs": [
+              6.26393745713908,
+              6.263939282185342,
+              6.26393715964297
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 81.36635159959644,
+                "wind_mw": 2.1564662035825227e-06,
+                "battery_mwh": 3.170225989622336e-05,
+                "electrolyser_mw": 28.181886849003867,
+                "tank_kg": 2747.2256499037226
+              },
+              {
+                "pv_mw": 81.37171017227071,
+                "wind_mw": 0.00016838407718639605,
+                "battery_mwh": 4.451410847104852e-06,
+                "electrolyser_mw": 28.180297050530825,
+                "tank_kg": 2746.928537399412
+              },
+              {
+                "pv_mw": 81.36674348655754,
+                "wind_mw": 1.569457038148576e-05,
+                "battery_mwh": 1.4913566296838056e-06,
+                "electrolyser_mw": 28.181917620929458,
+                "tank_kg": 2747.2240773511435
+              }
+            ],
+            "cost_spread": 2.122542372084979e-06,
+            "relative_cost_spread": 3.388511162621101e-07,
+            "design_range": {
+              "pv_mw": 0.005358572674268203,
+              "wind_mw": 0.00016622761098281352,
+              "battery_mwh": 3.0210903266539555e-05,
+              "electrolyser_mw": 0.0016205703986322817,
+              "tank_kg": 0.2971125043104621
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 3.572381782845469e-05,
+              "wind_mw": 1.6622761098281352e-06,
+              "battery_mwh": 1.0070301088846519e-07,
+              "electrolyser_mw": 2.7009506643871362e-05,
+              "tank_kg": 4.951875071841035e-06
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 6.585703746584725e-05,
+              "wind_mw": 10.591408808418574,
+              "battery_mwh": 20.25732991373419,
+              "electrolyser_mw": 5.750390801755648e-05,
+              "tank_kg": 0.0001081500802063937
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "wind_mw",
+            "battery_mwh"
+          ]
+        },
+        "expected": {
+          "best_cost": 6.89887720950768,
+          "best_seed": 47,
+          "design": {
+            "pv_mw": 77.03211991453709,
+            "wind_mw": 0.0,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 29.285245854844288,
+            "tank_kg": 3913.242990744899
+          },
+          "spread": {
+            "seed_costs": [
+              6.898877367393049,
+              6.89887721413854,
+              6.89887720950768
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 77.03351681303867,
+                "wind_mw": 1.6271725807189148e-05,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 29.28393506290095,
+                "tank_kg": 3913.3249803687036
+              },
+              {
+                "pv_mw": 77.03265914571887,
+                "wind_mw": 1.2304819101165733e-07,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 29.28558320346156,
+                "tank_kg": 3913.5448365309185
+              },
+              {
+                "pv_mw": 77.03211991453709,
+                "wind_mw": 0.0,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 29.285245854844288,
+                "tank_kg": 3913.242990744899
+              }
+            ],
+            "cost_spread": 1.5788536877892057e-07,
+            "relative_cost_spread": 2.288566135393267e-08,
+            "design_range": {
+              "pv_mw": 0.0013968985015822,
+              "wind_mw": 1.6271725807189148e-05,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 0.0016481405606079136,
+              "tank_kg": 0.30184578601938483
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 9.312656677214667e-06,
+              "wind_mw": 1.6271725807189147e-07,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 2.7469009343465225e-05,
+              "tank_kg": 5.03076310032308e-06
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 1.8133974543761513e-05,
+              "wind_mw": 16271.725807189147,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 5.627887055403643e-05,
+              "tank_kg": 7.713443472160349e-05
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "wind_mw",
+            "battery_mwh"
+          ]
+        },
+        "cvar90": {
+          "best_cost": 8.094137132495687,
+          "best_seed": 11,
+          "design": {
+            "pv_mw": 70.61304763896442,
+            "wind_mw": 1.3323055139846862e-09,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 28.646648124410248,
+            "tank_kg": 3477.6521165495865
+          },
+          "spread": {
+            "seed_costs": [
+              8.094137132495687,
+              8.094137150900313,
+              8.094137136381793
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 70.61304763896442,
+                "wind_mw": 1.3323055139846862e-09,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 28.646648124410248,
+                "tank_kg": 3477.6521165495865
+              },
+              {
+                "pv_mw": 70.61103608484953,
+                "wind_mw": 0.0,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 28.647886551488188,
+                "tank_kg": 3478.243188043966
+              },
+              {
+                "pv_mw": 70.61218222267446,
+                "wind_mw": 6.330673112032108e-09,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 28.645610264835355,
+                "tank_kg": 3477.2021020301813
+              }
+            ],
+            "cost_spread": 1.8404625379275785e-08,
+            "relative_cost_spread": 2.2738217874381367e-09,
+            "design_range": {
+              "pv_mw": 0.0020115541148868488,
+              "wind_mw": 6.330673112032108e-09,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 0.0022762866528331926,
+              "tank_kg": 1.0410860137844793
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 1.3410360765912326e-05,
+              "wind_mw": 6.330673112032108e-11,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 3.793811088055321e-05,
+              "tank_kg": 1.7351433563074654e-05
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 2.8487003211809674e-05,
+              "wind_mw": 4.751667726044459,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 7.94608375453718e-05,
+              "tank_kg": 0.0002993646227091314
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "wind_mw",
+            "battery_mwh"
+          ]
+        },
+        "minmax_regret": {
+          "best_cost": 0.37961049772785316,
+          "best_seed": 11,
+          "design": {
+            "pv_mw": 75.95371810658095,
+            "wind_mw": 4.394464424267612,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 29.21797080588203,
+            "tank_kg": 3706.771948563713
+          },
+          "spread": {
+            "seed_costs": [
+              0.37961049772785316,
+              0.3797509556582126,
+              0.3796357343898258
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 75.95371810658095,
+                "wind_mw": 4.394464424267612,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 29.21797080588203,
+                "tank_kg": 3706.771948563713
+              },
+              {
+                "pv_mw": 75.57569598865257,
+                "wind_mw": 4.435887176133971,
+                "battery_mwh": 9.309017489856542e-05,
+                "electrolyser_mw": 29.303266878901773,
+                "tank_kg": 3715.7315065905377
+              },
+              {
+                "pv_mw": 75.8696410277615,
+                "wind_mw": 4.405660996393582,
+                "battery_mwh": 4.796213832114921e-05,
+                "electrolyser_mw": 29.233810409277122,
+                "tank_kg": 3688.8417827899293
+              }
+            ],
+            "cost_spread": 0.00014045793035943888,
+            "relative_cost_spread": 0.00036995156406060056,
+            "design_range": {
+              "pv_mw": 0.37802211792838136,
+              "wind_mw": 0.041422751866358354,
+              "battery_mwh": 9.309017489856542e-05,
+              "electrolyser_mw": 0.08529607301974451,
+              "tank_kg": 26.889723800608408
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.0025201474528558756,
+              "wind_mw": 0.0004142275186635835,
+              "battery_mwh": 3.1030058299521804e-07,
+              "electrolyser_mw": 0.0014216012169957419,
+              "tank_kg": 0.0004481620633434735
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.004977006094657899,
+              "wind_mw": 0.009426120652521137,
+              "battery_mwh": 93090.17489856541,
+              "electrolyser_mw": 0.0029193017402349207,
+              "tank_kg": 0.00725421584433527
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        }
+      },
+      "rule": {
+        "factors": [
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.45,
+          1.5,
+          1.55,
+          1.6,
+          1.65,
+          1.7,
+          1.75,
+          1.8,
+          1.85,
+          1.9,
+          1.95,
+          2.0
+        ],
+        "validation_mean_lcoh": [
+          7.270404186309885,
+          7.092960600913246,
+          6.980425460995393,
+          6.921694116222425,
+          6.903927827150988,
+          6.915573694587452,
+          6.948302793624135,
+          6.998300449277498,
+          7.0623758836145925,
+          7.138329070717713,
+          7.224923015292476,
+          7.321419717286816,
+          7.4270208245601195,
+          7.541060219595363,
+          7.662996184621806,
+          7.791927499273861,
+          7.92741889715611,
+          8.069052980649777,
+          8.2169104460011,
+          8.370770556409964,
+          8.530361965346858,
+          8.695794821325848,
+          8.866940251474313,
+          9.04357075045654,
+          9.225403997359091
+        ],
+        "tuned_factor": 1.0,
+        "tuned_design": {
+          "pv_mw": 77.58509382123935,
+          "wind_mw": 2.8198482552790824e-05,
+          "battery_mwh": 2.169176887353171e-08,
+          "electrolyser_mw": 28.970444854016616,
+          "tank_kg": 4226.881925013553
+        },
+        "tuned_validation_mean_lcoh": 6.903927827150988,
+        "fixed_10_validation_mean_lcoh": 6.948302793624135,
+        "grid_expanded_to": [
+          0.8,
+          2.0
+        ]
+      },
+      "test": {
+        "nominal": {
+          "lcoh": {
+            "mean": 6.834304600730323,
+            "std": 0.6606025759123516,
+            "p10": 6.012784476873794,
+            "p50": 6.7952058207717325,
+            "p90": 7.702827714086892,
+            "min": 4.842430030146314,
+            "max": 9.84926719510587,
+            "cvar90": 8.058856369563939
+          },
+          "mean_unmet_kg_per_year": 345870.36838496284,
+          "mean_served_fraction": 0.8039833635736814,
+          "mean_annual_cost_eur": 11973127.568945935,
+          "mean_penalty_cost_eur": 4150444.4206195534,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.483093501921285,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.296646330498212,
+          "price_of_robustness_eur_per_kg": 0.0,
+          "price_of_robustness_relative": 0.0,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.058856369563939,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 0
+          }
+        },
+        "averaged_year": {
+          "lcoh": {
+            "mean": 6.875196234343623,
+            "std": 0.6661876862733637,
+            "p10": 6.0481135153637675,
+            "p50": 6.839510909087802,
+            "p90": 7.752243668246997,
+            "min": 4.859752952589387,
+            "max": 9.887461660355324,
+            "cvar90": 8.112692529531035
+          },
+          "mean_unmet_kg_per_year": 339572.66965777247,
+          "mean_served_fraction": 0.8076021897805326,
+          "mean_annual_cost_eur": 12044728.097635003,
+          "mean_penalty_cost_eur": 4074872.0358932693,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.518476463408845,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.26393715964297,
+          "price_of_robustness_eur_per_kg": 0.03538296148756004,
+          "price_of_robustness_relative": 0.0054577280856853575,
+          "benefit_mean_eur_per_kg": -0.04089163361329984,
+          "benefit_cvar90_eur_per_kg": -0.05383615996709601,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.04089163361330183,
+            "mean_diff_se": 0.00031149296389033345,
+            "mean_diff_ci95": [
+              0.040281107404076776,
+              0.041502159822526884
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.112692529531035,
+            "cvar90_diff_eur_per_kg": 0.05383615996709601,
+            "cvar90_diff_se": 0.001003222415455478,
+            "cvar90_diff_ci95": [
+              0.05186323203524856,
+              0.055899373081868965
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "expected": {
+          "lcoh": {
+            "mean": 6.830033912893104,
+            "std": 0.6580386991460474,
+            "p10": 6.012357687029319,
+            "p50": 6.7922288612926796,
+            "p90": 7.694851566359395,
+            "min": 4.846140978868501,
+            "max": 9.839659702374446,
+            "cvar90": 8.050336385972729
+          },
+          "mean_unmet_kg_per_year": 347512.9959004033,
+          "mean_served_fraction": 0.8030245486604104,
+          "mean_annual_cost_eur": 11965301.738983193,
+          "mean_penalty_cost_eur": 4170155.9508048394,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.487859029280126,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.298733677685858,
+          "price_of_robustness_eur_per_kg": 0.004765527358840949,
+          "price_of_robustness_relative": 0.0007350699719861621,
+          "benefit_mean_eur_per_kg": 0.004270687837219178,
+          "benefit_cvar90_eur_per_kg": 0.008519983591209979,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.004270687837218206,
+            "mean_diff_se": 7.733621225685086e-05,
+            "mean_diff_ci95": [
+              -0.004422266813241633,
+              -0.0041191088611947785
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.050336385972729,
+            "cvar90_diff_eur_per_kg": -0.008519983591209979,
+            "cvar90_diff_se": 0.00025035261386716605,
+            "cvar90_diff_ci95": [
+              -0.008982784948296584,
+              -0.008038806299814594
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "cvar90": {
+          "lcoh": {
+            "mean": 6.844016933733868,
+            "std": 0.636995406812994,
+            "p10": 6.046631170487398,
+            "p50": 6.807513537430207,
+            "p90": 7.6841794706412525,
+            "min": 4.886105549491668,
+            "max": 9.864338495923116,
+            "cvar90": 8.022187129635748
+          },
+          "mean_unmet_kg_per_year": 393010.2414198722,
+          "mean_served_fraction": 0.7771600005815715,
+          "mean_annual_cost_eur": 11993963.309283117,
+          "mean_penalty_cost_eur": 4716122.897038466,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.510538180247251,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.342881367799252,
+          "price_of_robustness_eur_per_kg": 0.027444678325966088,
+          "price_of_robustness_relative": 0.004233268935244073,
+          "benefit_mean_eur_per_kg": -0.009712333003545126,
+          "benefit_cvar90_eur_per_kg": 0.03666923992819093,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.009712333003545822,
+            "mean_diff_se": 0.0006457992317713773,
+            "mean_diff_ci95": [
+              0.008446566509273922,
+              0.010978099497817721
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.022187129635748,
+            "cvar90_diff_eur_per_kg": -0.03666923992819093,
+            "cvar90_diff_se": 0.0024395094544690664,
+            "cvar90_diff_ci95": [
+              -0.041306614210605774,
+              -0.03191427085992818
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "minmax_regret": {
+          "lcoh": {
+            "mean": 6.82282143566981,
+            "std": 0.6936790040152702,
+            "p10": 5.960468744502002,
+            "p50": 6.783188167164642,
+            "p90": 7.73808826367732,
+            "min": 4.741424635232556,
+            "max": 9.877592389345363,
+            "cvar90": 8.112343025810578
+          },
+          "mean_unmet_kg_per_year": 303890.9166506086,
+          "mean_served_fraction": 0.8279134694695859,
+          "mean_annual_cost_eur": 11950533.038079774,
+          "mean_penalty_cost_eur": 3646690.999807303,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.519013386905237,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.343143442468029,
+          "price_of_robustness_eur_per_kg": 0.03591988498395171,
+          "price_of_robustness_relative": 0.005540547112779839,
+          "benefit_mean_eur_per_kg": 0.011483165060512945,
+          "benefit_cvar90_eur_per_kg": -0.05348665624663873,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.011483165060512194,
+            "mean_diff_se": 0.000593240186024833,
+            "mean_diff_ci95": [
+              -0.012645915825120866,
+              -0.010320414295903522
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.112343025810578,
+            "cvar90_diff_eur_per_kg": 0.05348665624663873,
+            "cvar90_diff_se": 0.001896383516671392,
+            "cvar90_diff_ci95": [
+              0.04988763287664777,
+              0.05698130972423114
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "rule_tuned": {
+          "lcoh": {
+            "mean": 6.834304600730323,
+            "std": 0.6606025759123516,
+            "p10": 6.012784476873794,
+            "p50": 6.7952058207717325,
+            "p90": 7.702827714086892,
+            "min": 4.842430030146314,
+            "max": 9.84926719510587,
+            "cvar90": 8.058856369563939
+          },
+          "mean_unmet_kg_per_year": 345870.36838496284,
+          "mean_served_fraction": 0.8039833635736814,
+          "mean_annual_cost_eur": 11973127.568945935,
+          "mean_penalty_cost_eur": 4150444.4206195534,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.483093501921285,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.296646330498212,
+          "price_of_robustness_eur_per_kg": 0.0,
+          "price_of_robustness_relative": 0.0,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.058856369563939,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "worst_single_year": {
+          "lcoh": {
+            "mean": 6.852917668146038,
+            "std": 0.6780834860101534,
+            "p10": 6.014108947100532,
+            "p50": 6.81501395710682,
+            "p90": 7.746156302934979,
+            "min": 4.852278827230478,
+            "max": 9.87744858507429,
+            "cvar90": 8.114470813532112
+          },
+          "mean_unmet_kg_per_year": 317953.96310398873,
+          "mean_served_fraction": 0.8198347396905749,
+          "mean_annual_cost_eur": 12002610.592734927,
+          "mean_penalty_cost_eur": 3815447.5572478645,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 6.495358181394279,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 6.287496257590944,
+          "price_of_robustness_eur_per_kg": 0.012264679472993478,
+          "price_of_robustness_relative": 0.0018917943215470826,
+          "benefit_mean_eur_per_kg": -0.018613067415715,
+          "benefit_cvar90_eur_per_kg": -0.05561444396817272,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.018613067415715796,
+            "mean_diff_se": 0.00046846012657375557,
+            "mean_diff_ci95": [
+              0.017694885567631234,
+              0.019531249263800357
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.058856369563939,
+            "cvar90_comp": 8.114470813532112,
+            "cvar90_diff_eur_per_kg": 0.05561444396817272,
+            "cvar90_diff_se": 0.0017889742733020518,
+            "cvar90_diff_ci95": [
+              0.051970327433138494,
+              0.0590084275366086
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "averaging_effect": {
+          "nominal_lcoh_under_averaged_year": 6.296646330498212,
+          "averaged_year_optimum_lcoh_under_averaged_year": 6.26393715964297,
+          "apparent_benefit_of_averaged_year_optimum": 0.03270917085524161,
+          "actual_test_mean_benefit_of_averaged_year_optimum": -0.04089163361329984,
+          "apparent_minus_actual_benefit": 0.07360080446854145,
+          "nominal_lcoh_under_typical_year": 6.483093501921285,
+          "averaged_year_optimum_lcoh_under_typical_year": 6.518476463408845,
+          "averaged_year_optimum_test_mean_minus_nominal": 0.04089163361329984,
+          "averaged_year_optimum_test_cvar90_minus_nominal": 0.05383615996709601,
+          "robust_benefit_if_baseline_were_averaged_year": {
+            "expected": {
+              "true_benefit_mean_vs_typical_year_nominal": 0.004270687837219178,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.045162321450519016,
+              "averaging_only_overstatement_mean": 0.04089163361329984,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.008519983591209979,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.06235614355830599,
+              "averaging_only_overstatement_cvar90": 0.05383615996709601
+            },
+            "cvar90": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.009712333003545126,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.031179300609754712,
+              "averaging_only_overstatement_mean": 0.04089163361329984,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.03666923992819093,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.09050539989528694,
+              "averaging_only_overstatement_cvar90": 0.05383615996709601
+            },
+            "minmax_regret": {
+              "true_benefit_mean_vs_typical_year_nominal": 0.011483165060512945,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.052374798673812784,
+              "averaging_only_overstatement_mean": 0.04089163361329984,
+              "true_benefit_cvar90_vs_typical_year_nominal": -0.05348665624663873,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.0003495037204572782,
+              "averaging_only_overstatement_cvar90": 0.05383615996709601
+            }
+          }
+        },
+        "single_year_luck": {
+          "per_year": {
+            "2010": {
+              "mean": 6.85207304658979,
+              "cvar90": 8.112565999202422
+            },
+            "2011": {
+              "mean": 6.834359844933282,
+              "cvar90": 8.058964486041416
+            },
+            "2012": {
+              "mean": 6.84275971868421,
+              "cvar90": 8.202159533224705
+            },
+            "2013": {
+              "mean": 6.837462164732633,
+              "cvar90": 8.041470235673811
+            },
+            "2014": {
+              "mean": 6.833855503057671,
+              "cvar90": 8.055173401368544
+            },
+            "2015": {
+              "mean": 6.843617145294783,
+              "cvar90": 8.074272142179481
+            },
+            "2016": {
+              "mean": 6.852917668146038,
+              "cvar90": 8.114470813532112
+            }
+          },
+          "worst_year_by_mean": 2016,
+          "worst_year_design": {
+            "pv_mw": 82.41682006392139,
+            "wind_mw": 2.757106193017025e-05,
+            "battery_mwh": 5.04005208148823e-06,
+            "electrolyser_mw": 29.58338090131897,
+            "tank_kg": 3679.017992681874
+          },
+          "mean_min": 6.833855503057671,
+          "mean_max": 6.852917668146038,
+          "cvar90_min": 8.041470235673811,
+          "cvar90_max": 8.202159533224705
+        }
+      },
+      "single_year_luck": {
+        "years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016
+        ],
+        "per_year_optimisation": {
+          "2010": {
+            "nominal_cost_eur_per_kg": 6.615773392908947,
+            "design": {
+              "pv_mw": 81.64853685295795,
+              "wind_mw": 0.0,
+              "battery_mwh": 2.7480334702947383e-05,
+              "electrolyser_mw": 29.441127716319645,
+              "tank_kg": 4742.809225699185
+            }
+          },
+          "2011": {
+            "nominal_cost_eur_per_kg": 6.483092442963326,
+            "design": {
+              "pv_mw": 77.59533344558291,
+              "wind_mw": 0.0,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 28.96715095804598,
+              "tank_kg": 4226.496473757533
+            }
+          },
+          "2012": {
+            "nominal_cost_eur_per_kg": 6.395927190024024,
+            "design": {
+              "pv_mw": 70.07685312081213,
+              "wind_mw": 10.838616774636883,
+              "battery_mwh": 4.307597802828869e-05,
+              "electrolyser_mw": 28.456509192358613,
+              "tank_kg": 4127.11131182839
+            }
+          },
+          "2013": {
+            "nominal_cost_eur_per_kg": 6.4102323031282245,
+            "design": {
+              "pv_mw": 75.73432056294713,
+              "wind_mw": 0.0,
+              "battery_mwh": 3.8233898138574217e-07,
+              "electrolyser_mw": 28.831630394165508,
+              "tank_kg": 3048.6713701161925
+            }
+          },
+          "2014": {
+            "nominal_cost_eur_per_kg": 6.3575383493594675,
+            "design": {
+              "pv_mw": 77.45618541333539,
+              "wind_mw": 0.0,
+              "battery_mwh": 7.80943991440266e-06,
+              "electrolyser_mw": 28.87486828627392,
+              "tank_kg": 3918.750788520641
+            }
+          },
+          "2015": {
+            "nominal_cost_eur_per_kg": 6.489427907598171,
+            "design": {
+              "pv_mw": 79.1688739128682,
+              "wind_mw": 0.0,
+              "battery_mwh": 9.915814909028828e-06,
+              "electrolyser_mw": 28.532060247637197,
+              "tank_kg": 3724.4717573030503
+            }
+          },
+          "2016": {
+            "nominal_cost_eur_per_kg": 6.424979768117616,
+            "design": {
+              "pv_mw": 82.41682006392139,
+              "wind_mw": 2.757106193017025e-05,
+              "battery_mwh": 5.04005208148823e-06,
+              "electrolyser_mw": 29.58338090131897,
+              "tank_kg": 3679.017992681874
+            }
+          }
+        },
+        "test": {
+          "per_year": {
+            "2010": {
+              "mean": 6.85207304658979,
+              "cvar90": 8.112565999202422
+            },
+            "2011": {
+              "mean": 6.834359844933282,
+              "cvar90": 8.058964486041416
+            },
+            "2012": {
+              "mean": 6.84275971868421,
+              "cvar90": 8.202159533224705
+            },
+            "2013": {
+              "mean": 6.837462164732633,
+              "cvar90": 8.041470235673811
+            },
+            "2014": {
+              "mean": 6.833855503057671,
+              "cvar90": 8.055173401368544
+            },
+            "2015": {
+              "mean": 6.843617145294783,
+              "cvar90": 8.074272142179481
+            },
+            "2016": {
+              "mean": 6.852917668146038,
+              "cvar90": 8.114470813532112
+            }
+          },
+          "worst_year_by_mean": 2016,
+          "worst_year_design": {
+            "pv_mw": 82.41682006392139,
+            "wind_mw": 2.757106193017025e-05,
+            "battery_mwh": 5.04005208148823e-06,
+            "electrolyser_mw": 29.58338090131897,
+            "tank_kg": 3679.017992681874
+          },
+          "mean_min": 6.833855503057671,
+          "mean_max": 6.852917668146038,
+          "cvar90_min": 8.041470235673811,
+          "cvar90_max": 8.202159533224705
+        }
+      },
+      "penalty_sensitivity": {
+        "4.0": {
+          "lcoh_eur_per_kg": 4.0,
+          "served_fraction": 0.0,
+          "design": {
+            "pv_mw": 3.513042423655814e-16,
+            "wind_mw": 4.0066214492711064e-18,
+            "battery_mwh": 9.688447370234275e-18,
+            "electrolyser_mw": 0.0,
+            "tank_kg": 1.3805289998516405e-15
+          },
+          "optimiser_best_cost": 4.0
+        },
+        "8.0": {
+          "lcoh_eur_per_kg": 5.565949212937519,
+          "served_fraction": 0.7293387778379932,
+          "design": {
+            "pv_mw": 60.21526687445811,
+            "wind_mw": 0.0,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 26.12561665926302,
+            "tank_kg": 3126.739137397905
+          },
+          "optimiser_best_cost": 5.565949212937519
+        },
+        "12.0": {
+          "lcoh_eur_per_kg": 6.483093501921285,
+          "served_fraction": 0.8095543714087616,
+          "design": {
+            "pv_mw": 77.58509382123935,
+            "wind_mw": 2.8198482552790824e-05,
+            "battery_mwh": 2.169176887353171e-08,
+            "electrolyser_mw": 28.970444854016616,
+            "tank_kg": 4226.881925013553
+          },
+          "optimiser_best_cost": 6.483093501921285
+        },
+        "20.0": {
+          "lcoh_eur_per_kg": 7.623350357678915,
+          "served_fraction": 0.9097952323051888,
+          "design": {
+            "pv_mw": 109.09665508042607,
+            "wind_mw": 1.5848093555129759,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 35.47381498036955,
+            "tank_kg": 6459.580714470433
+          },
+          "optimiser_best_cost": 7.623350357678915
+        },
+        "32.0": {
+          "lcoh_eur_per_kg": 8.244049039800268,
+          "served_fraction": 0.9742849603974151,
+          "design": {
+            "pv_mw": 141.78511902423824,
+            "wind_mw": 1.5747780011282524,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 42.6760129973153,
+            "tank_kg": 9811.014778502928
+          },
+          "optimiser_best_cost": 8.244049039800268
+        }
+      },
+      "sobol": {
+        "design": "expected",
+        "n_base": 1024,
+        "n_evaluations": 14336,
+        "seed": 555,
+        "weather_years": [
+          2017,
+          2018,
+          2019
+        ],
+        "names": [
+          "renewable_capex_mult",
+          "battery_capex",
+          "electrolyser_capex",
+          "discount_rate",
+          "lifetime",
+          "sec",
+          "degradation",
+          "battery_eff_rt",
+          "pv_bias",
+          "wind_bias",
+          "demand_level",
+          "weather_year"
+        ],
+        "S1": [
+          0.21552560399287674,
+          0.0,
+          0.09352867160445014,
+          0.32740064401245444,
+          0.1031529330929287,
+          0.11557777688803382,
+          0.00490718867415347,
+          0.0,
+          0.06589936278500799,
+          0.0,
+          0.003047090359166696,
+          0.033843429689970984
+        ],
+        "ST": [
+          0.21734039953758072,
+          0.0,
+          0.09696355447106453,
+          0.3296433621161422,
+          0.10717889666518705,
+          0.12021913730209227,
+          0.006928034779425171,
+          0.0,
+          0.065882568154343,
+          0.0,
+          0.007443124798085669,
+          0.040348976674730946
+        ],
+        "variance": 0.44474654745341136,
+        "note": "Weather year is a discrete uniform factor over 2017-2019 mapped from a unit-cube QMC coordinate; continuous inputs use inverse-CDF marginals."
+      },
+      "reference_scenario_costs": [
+        5.7112931276887,
+        8.025201196854459,
+        6.307552246771351,
+        6.679266798781677,
+        7.732694503894492,
+        5.930709318009606,
+        6.059629397776604,
+        6.030818213940251,
+        7.1004376495928305,
+        8.228405555883867,
+        6.702123812520353,
+        6.449579162608494,
+        6.835385000000151,
+        6.015907905998957,
+        7.011104831642218,
+        5.286035526654638,
+        5.769564728257308,
+        6.70822777582458,
+        7.40619399997864,
+        6.215002167596587,
+        7.913818970222145,
+        7.176044739613653,
+        7.664374957567331,
+        7.298776758159428,
+        7.578881180405756,
+        7.284476307919377,
+        7.5426738101757245,
+        6.0763770542167865,
+        6.041350697855169,
+        6.556836289172321,
+        7.07738986207595,
+        6.8988428550552054,
+        6.955267104660251,
+        6.924036393594113,
+        5.36707762364518,
+        8.073078509565585,
+        6.911407569146666,
+        7.307050598695088,
+        7.014891070003629,
+        6.267956120886019,
+        7.527137072388371,
+        5.81135955487761,
+        6.591965631808212,
+        7.290260031295623,
+        6.948266386990825,
+        5.602358204966454,
+        7.11785488644822,
+        7.784176885929971,
+        6.927808052647524,
+        7.5891596114535576,
+        8.086989337511147,
+        6.270730129234799,
+        8.017259505099222,
+        6.398359003799687,
+        6.062840865132244,
+        7.329259482356309,
+        6.107622746607181,
+        6.608713888456051,
+        5.880068424892747,
+        8.050455890235492,
+        6.887257551926159,
+        6.485647928640566,
+        6.590170963199195,
+        6.857768205903761,
+        7.402453139023024,
+        6.642488397854237,
+        6.973640277567651,
+        7.900168042473506,
+        6.3242345170182706,
+        6.039962249462237
+      ],
+      "regret_check": {
+        "min_regret_over_all_designs_eur_per_kg": 0.0019636652415337963,
+        "max_regret_of_minmax_design_eur_per_kg": 0.37961049772785316,
+        "non_negative": true,
+        "n_scenarios": 70
+      },
+      "validation": {
+        "nominal": {
+          "lcoh": {
+            "mean": 6.903927827150988,
+            "std": 0.6579764144799313,
+            "p10": 6.087707231390303,
+            "p50": 6.891103430266108,
+            "p90": 7.7550518127981976,
+            "min": 4.78329812292335,
+            "max": 9.522094916141674,
+            "cvar90": 8.116240728691723
+          },
+          "mean_unmet_kg_per_year": 355868.1757881357,
+          "mean_served_fraction": 0.7982943605780831,
+          "mean_annual_cost_eur": 12095361.687976962,
+          "mean_penalty_cost_eur": 4270418.109457628,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.116240728691723,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 0
+          }
+        },
+        "averaged_year": {
+          "lcoh": {
+            "mean": 6.9357786356946125,
+            "std": 0.666930270465493,
+            "p10": 6.113764139910038,
+            "p50": 6.912347808735035,
+            "p90": 7.808631947449365,
+            "min": 4.793895795811281,
+            "max": 9.562147903443467,
+            "cvar90": 8.167180027927323
+          },
+          "mean_unmet_kg_per_year": 348230.7068072031,
+          "mean_served_fraction": 0.8026757779018557,
+          "mean_annual_cost_eur": 12151034.864354244,
+          "mean_penalty_cost_eur": 4178768.4816864366,
+          "benefit_mean_eur_per_kg": -0.03185080854362443,
+          "benefit_cvar90_eur_per_kg": -0.05093929923559948,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.031850808543625424,
+            "mean_diff_se": 0.0008310779213851299,
+            "mean_diff_ci95": [
+              0.030221895817710568,
+              0.033479721269540276
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.167180027927323,
+            "cvar90_diff_eur_per_kg": 0.05093929923559948,
+            "cvar90_diff_se": 0.0026650619194704835,
+            "cvar90_diff_ci95": [
+              0.04619758970561105,
+              0.05624450443156088
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "expected": {
+          "lcoh": {
+            "mean": 6.90223208501963,
+            "std": 0.6560396796413581,
+            "p10": 6.088833920029491,
+            "p50": 6.888945617824201,
+            "p90": 7.747333984654984,
+            "min": 4.781988800423304,
+            "max": 9.520265731909554,
+            "cvar90": 8.110508262781645
+          },
+          "mean_unmet_kg_per_year": 357896.58536610863,
+          "mean_served_fraction": 0.7971191610455783,
+          "mean_annual_cost_eur": 12092134.721943358,
+          "mean_penalty_cost_eur": 4294759.024393303,
+          "benefit_mean_eur_per_kg": 0.0016957421313579246,
+          "benefit_cvar90_eur_per_kg": 0.005732465910078588,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.0016957421313576902,
+            "mean_diff_se": 0.00022819597383436348,
+            "mean_diff_ci95": [
+              -0.0021430062400730424,
+              -0.0012484780226423378
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.110508262781645,
+            "cvar90_diff_eur_per_kg": -0.005732465910078588,
+            "cvar90_diff_se": 0.0007482271228143935,
+            "cvar90_diff_ci95": [
+              -0.007036210812617271,
+              -0.004230934995211566
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "cvar90": {
+          "lcoh": {
+            "mean": 6.92461041778603,
+            "std": 0.6324373502360423,
+            "p10": 6.135510181415666,
+            "p50": 6.920472100825892,
+            "p90": 7.72507122869794,
+            "min": 4.859437696572336,
+            "max": 9.353274890534271,
+            "cvar90": 8.07858352017189
+          },
+          "mean_unmet_kg_per_year": 404590.98657570034,
+          "mean_served_fraction": 0.770542447538746,
+          "mean_annual_cost_eur": 12134932.917672195,
+          "mean_penalty_cost_eur": 4855091.838908403,
+          "benefit_mean_eur_per_kg": -0.020682590635042075,
+          "benefit_cvar90_eur_per_kg": 0.037657208519833674,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.02068259063504371,
+            "mean_diff_se": 0.0018413123397259792,
+            "mean_diff_ci95": [
+              0.01707361844918079,
+              0.02429156282090663
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.07858352017189,
+            "cvar90_diff_eur_per_kg": -0.037657208519833674,
+            "cvar90_diff_se": 0.006873628789716308,
+            "cvar90_diff_ci95": [
+              -0.05002257763313693,
+              -0.024156878150796878
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "minmax_regret": {
+          "lcoh": {
+            "mean": 6.953491123400757,
+            "std": 0.685061892401637,
+            "p10": 6.097220818625092,
+            "p50": 6.92652873302797,
+            "p90": 7.841195282321125,
+            "min": 4.763945218326851,
+            "max": 9.740038645126175,
+            "cvar90": 8.22486150390023
+          },
+          "mean_unmet_kg_per_year": 322784.54985391925,
+          "mean_served_fraction": 0.8171506844262244,
+          "mean_annual_cost_eur": 12179750.756544951,
+          "mean_penalty_cost_eur": 3873414.5982470303,
+          "benefit_mean_eur_per_kg": -0.04956329624976874,
+          "benefit_cvar90_eur_per_kg": -0.10862077520850733,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.049563296249770045,
+            "mean_diff_se": 0.0019448944025989919,
+            "mean_diff_ci95": [
+              0.04575130322067602,
+              0.05337528927886407
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.22486150390023,
+            "cvar90_diff_eur_per_kg": 0.10862077520850733,
+            "cvar90_diff_se": 0.00588144738248754,
+            "cvar90_diff_ci95": [
+              0.09633032172193143,
+              0.1194953136200413
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "rule_tuned": {
+          "lcoh": {
+            "mean": 6.903927827150988,
+            "std": 0.6579764144799313,
+            "p10": 6.087707231390303,
+            "p50": 6.891103430266108,
+            "p90": 7.7550518127981976,
+            "min": 4.78329812292335,
+            "max": 9.522094916141674,
+            "cvar90": 8.116240728691723
+          },
+          "mean_unmet_kg_per_year": 355868.1757881357,
+          "mean_served_fraction": 0.7982943605780831,
+          "mean_annual_cost_eur": 12095361.687976962,
+          "mean_penalty_cost_eur": 4270418.109457628,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.116240728691723,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "worst_single_year": {
+          "lcoh": {
+            "mean": 6.916228482111809,
+            "std": 0.6777341163085331,
+            "p10": 6.071078805203235,
+            "p50": 6.887032237137056,
+            "p90": 7.7988564172424795,
+            "min": 4.749159584293265,
+            "max": 9.661547981539341,
+            "cvar90": 8.173220868512908
+          },
+          "mean_unmet_kg_per_year": 327055.9405153762,
+          "mean_served_fraction": 0.8146808176354855,
+          "mean_annual_cost_eur": 12114257.764097562,
+          "mean_penalty_cost_eur": 3924671.2861845144,
+          "benefit_mean_eur_per_kg": -0.012300654960821333,
+          "benefit_cvar90_eur_per_kg": -0.056980139821185105,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.012300654960822341,
+            "mean_diff_se": 0.0013301942963667266,
+            "mean_diff_ci95": [
+              0.009693474139943557,
+              0.014907835781701125
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 8.116240728691723,
+            "cvar90_comp": 8.173220868512908,
+            "cvar90_diff_eur_per_kg": 0.056980139821185105,
+            "cvar90_diff_se": 0.004804438777621476,
+            "cvar90_diff_ci95": [
+              0.04826334241185779,
+              0.0664166692827001
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        }
+      }
+    },
+    "inner_mongolia": {
+      "label": "Inner Mongolia, China",
+      "typical_year": 2016,
+      "optimizer": {
+        "nominal": {
+          "best_cost": 5.266176497455584,
+          "best_seed": 29,
+          "design": {
+            "pv_mw": 48.46395669485977,
+            "wind_mw": 20.88713194232684,
+            "battery_mwh": 0.00017808405591779607,
+            "electrolyser_mw": 24.160170177669556,
+            "tank_kg": 8810.95390172871
+          },
+          "spread": {
+            "seed_costs": [
+              5.266178990370861,
+              5.266176497455584,
+              5.2661906523158635
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 48.39193077244817,
+                "wind_mw": 20.918276588521213,
+                "battery_mwh": 0.0005155819363085266,
+                "electrolyser_mw": 24.16990484201551,
+                "tank_kg": 8831.704387423648
+              },
+              {
+                "pv_mw": 48.46395669485977,
+                "wind_mw": 20.88713194232684,
+                "battery_mwh": 0.00017808405591779607,
+                "electrolyser_mw": 24.160170177669556,
+                "tank_kg": 8810.95390172871
+              },
+              {
+                "pv_mw": 48.41667112548497,
+                "wind_mw": 20.8944105441996,
+                "battery_mwh": 0.0006881268632696219,
+                "electrolyser_mw": 24.17279667180348,
+                "tank_kg": 8813.050938128768
+              }
+            ],
+            "cost_spread": 1.4154860279447234e-05,
+            "relative_cost_spread": 2.687879027706482e-06,
+            "design_range": {
+              "pv_mw": 0.07202592241159778,
+              "wind_mw": 0.03114464619437385,
+              "battery_mwh": 0.0005100428073518258,
+              "electrolyser_mw": 0.01262649413392225,
+              "tank_kg": 20.750485694938106
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.0004801728160773185,
+              "wind_mw": 0.00031144646194373847,
+              "battery_mwh": 1.7001426911727528e-06,
+              "electrolyser_mw": 0.00021044156889870417,
+              "tank_kg": 0.00034584142824896846
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.0014861750324078897,
+              "wind_mw": 0.0014910925195651499,
+              "battery_mwh": 2.8640565530878437,
+              "electrolyser_mw": 0.0005226161091196494,
+              "tank_kg": 0.002355078227212931
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "averaged_year": {
+          "best_cost": 4.772462974675719,
+          "best_seed": 47,
+          "design": {
+            "pv_mw": 33.77322848652239,
+            "wind_mw": 30.06462086178079,
+            "battery_mwh": 0.0006829636847452518,
+            "electrolyser_mw": 19.56693827873918,
+            "tank_kg": 7186.023070723015
+          },
+          "spread": {
+            "seed_costs": [
+              4.77248255496087,
+              4.772478789166122,
+              4.772462974675719
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 33.72995858359935,
+                "wind_mw": 30.04886834433622,
+                "battery_mwh": 0.0014396094211065926,
+                "electrolyser_mw": 19.601725724009253,
+                "tank_kg": 7178.424504133774
+              },
+              {
+                "pv_mw": 33.795135875065746,
+                "wind_mw": 30.071834486967468,
+                "battery_mwh": 0.0006679027644820632,
+                "electrolyser_mw": 19.550012060400668,
+                "tank_kg": 7182.2525776720595
+              },
+              {
+                "pv_mw": 33.77322848652239,
+                "wind_mw": 30.06462086178079,
+                "battery_mwh": 0.0006829636847452518,
+                "electrolyser_mw": 19.56693827873918,
+                "tank_kg": 7186.023070723015
+              }
+            ],
+            "cost_spread": 1.9580285151477028e-05,
+            "relative_cost_spread": 4.102752991492206e-06,
+            "design_range": {
+              "pv_mw": 0.06517729146639795,
+              "wind_mw": 0.02296614263124752,
+              "battery_mwh": 0.0007717066566245294,
+              "electrolyser_mw": 0.051713663608584426,
+              "tank_kg": 7.598566589241273
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.00043451527644265296,
+              "wind_mw": 0.0002296614263124752,
+              "battery_mwh": 2.572355522081765e-06,
+              "electrolyser_mw": 0.0008618943934764071,
+              "tank_kg": 0.00012664277648735456
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.0019298507838066982,
+              "wind_mw": 0.0007638926410159024,
+              "battery_mwh": 1.1299380536058503,
+              "electrolyser_mw": 0.0026429103455993864,
+              "tank_kg": 0.0010574091558652274
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "expected": {
+          "best_cost": 5.749192226172838,
+          "best_seed": 29,
+          "design": {
+            "pv_mw": 52.32193614096377,
+            "wind_mw": 16.888355463364945,
+            "battery_mwh": 7.056621993408716e-07,
+            "electrolyser_mw": 25.573272871969515,
+            "tank_kg": 6386.269617431169
+          },
+          "spread": {
+            "seed_costs": [
+              5.74919225423002,
+              5.749192226172838,
+              5.74919232826616
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 52.32138464313077,
+                "wind_mw": 16.88940019963866,
+                "battery_mwh": 1.4244495027651906e-06,
+                "electrolyser_mw": 25.57590558368116,
+                "tank_kg": 6389.012800842837
+              },
+              {
+                "pv_mw": 52.32193614096377,
+                "wind_mw": 16.888355463364945,
+                "battery_mwh": 7.056621993408716e-07,
+                "electrolyser_mw": 25.573272871969515,
+                "tank_kg": 6386.269617431169
+              },
+              {
+                "pv_mw": 52.3246082597792,
+                "wind_mw": 16.885095518148642,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 25.577123320409694,
+                "tank_kg": 6388.8886972159935
+              }
+            ],
+            "cost_spread": 1.0209332224064838e-07,
+            "relative_cost_spread": 1.775785492185789e-08,
+            "design_range": {
+              "pv_mw": 0.0032236166484267414,
+              "wind_mw": 0.004304681490019391,
+              "battery_mwh": 1.4244495027651906e-06,
+              "electrolyser_mw": 0.0038504484401791217,
+              "tank_kg": 2.743183411668724
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 2.1490777656178275e-05,
+              "wind_mw": 4.304681490019391e-05,
+              "battery_mwh": 4.748165009217302e-09,
+              "electrolyser_mw": 6.417414066965203e-05,
+              "tank_kg": 4.571972352781207e-05
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 6.161118808260069e-05,
+              "wind_mw": 0.0002548905072111561,
+              "battery_mwh": 2.0185996984048558,
+              "electrolyser_mw": 0.00015056533668788015,
+              "tank_kg": 0.0004295439397330284
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "cvar90": {
+          "best_cost": 7.053444105170133,
+          "best_seed": 11,
+          "design": {
+            "pv_mw": 55.212187138879685,
+            "wind_mw": 13.35500397637678,
+            "battery_mwh": 2.7275230875066038e-06,
+            "electrolyser_mw": 26.458373996673306,
+            "tank_kg": 4702.0017649476085
+          },
+          "spread": {
+            "seed_costs": [
+              7.053444105170133,
+              7.053444311660162,
+              7.053444426054038
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 55.212187138879685,
+                "wind_mw": 13.35500397637678,
+                "battery_mwh": 2.7275230875066038e-06,
+                "electrolyser_mw": 26.458373996673306,
+                "tank_kg": 4702.0017649476085
+              },
+              {
+                "pv_mw": 55.224460304723024,
+                "wind_mw": 13.351822607260216,
+                "battery_mwh": 8.866770289586025e-06,
+                "electrolyser_mw": 26.463032739986723,
+                "tank_kg": 4701.122287643659
+              },
+              {
+                "pv_mw": 55.19422631552385,
+                "wind_mw": 13.35683478593473,
+                "battery_mwh": 1.8513361092124926e-06,
+                "electrolyser_mw": 26.452488398558867,
+                "tank_kg": 4708.440906060692
+              }
+            ],
+            "cost_spread": 3.208839052248891e-07,
+            "relative_cost_spread": 4.549322181377605e-08,
+            "design_range": {
+              "pv_mw": 0.03023398919917497,
+              "wind_mw": 0.0050121786745140895,
+              "battery_mwh": 7.015434180373533e-06,
+              "electrolyser_mw": 0.010544341427856097,
+              "tank_kg": 7.318618417033576
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.00020155992799449982,
+              "wind_mw": 5.0121786745140894e-05,
+              "battery_mwh": 2.338478060124511e-08,
+              "electrolyser_mw": 0.00017573902379760162,
+              "tank_kg": 0.00012197697361722627
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.0005475962965047005,
+              "wind_mw": 0.0003753034206039897,
+              "battery_mwh": 2.572089751506658,
+              "electrolyser_mw": 0.00039852567769969047,
+              "tank_kg": 0.0015564899340515504
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "minmax_regret": {
+          "best_cost": 0.5167239776566133,
+          "best_seed": 29,
+          "design": {
+            "pv_mw": 51.47209153008728,
+            "wind_mw": 18.95162276510415,
+            "battery_mwh": 0.000323130356314939,
+            "electrolyser_mw": 26.74241610827514,
+            "tank_kg": 5622.218208273222
+          },
+          "spread": {
+            "seed_costs": [
+              0.516750569341573,
+              0.5167239776566133,
+              0.5167738020972008
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 51.4694722263171,
+                "wind_mw": 18.91833399103425,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 26.77935524275594,
+                "tank_kg": 5633.226387828297
+              },
+              {
+                "pv_mw": 51.47209153008728,
+                "wind_mw": 18.95162276510415,
+                "battery_mwh": 0.000323130356314939,
+                "electrolyser_mw": 26.74241610827514,
+                "tank_kg": 5622.218208273222
+              },
+              {
+                "pv_mw": 51.52763536256919,
+                "wind_mw": 18.91530604779763,
+                "battery_mwh": 0.0022380552222691576,
+                "electrolyser_mw": 26.7532912309356,
+                "tank_kg": 5630.49007907816
+              }
+            ],
+            "cost_spread": 4.982444058754254e-05,
+            "relative_cost_spread": 9.64189523890475e-05,
+            "design_range": {
+              "pv_mw": 0.05816313625209091,
+              "wind_mw": 0.03631671730652286,
+              "battery_mwh": 0.0022380552222691576,
+              "electrolyser_mw": 0.036939134480800107,
+              "tank_kg": 11.008179555075003
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.00038775424168060606,
+              "wind_mw": 0.0003631671730652286,
+              "battery_mwh": 7.460184074230525e-06,
+              "electrolyser_mw": 0.0006156522413466684,
+              "tank_kg": 0.00018346965925125004
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.001129993643605729,
+              "wind_mw": 0.0019162853628235607,
+              "battery_mwh": 6.9261682739823955,
+              "electrolyser_mw": 0.0013812938341562079,
+              "tank_kg": 0.0019579779985907015
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        }
+      },
+      "rule": {
+        "factors": [
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.45,
+          1.5,
+          1.55,
+          1.6,
+          1.65,
+          1.7,
+          1.75,
+          1.8,
+          1.85,
+          1.9,
+          1.95,
+          2.0
+        ],
+        "validation_mean_lcoh": [
+          6.269903727308332,
+          6.043663952233696,
+          5.884708263159487,
+          5.797907929052715,
+          5.774983743682517,
+          5.809032591005588,
+          5.88756670621296,
+          6.001007209135267,
+          6.144191182242646,
+          6.309936262202438,
+          6.492551031869223,
+          6.688101264317267,
+          6.894651727092558,
+          7.109682742672003,
+          7.330711081848676,
+          7.556131765079657,
+          7.784711710303594,
+          8.016124466815453,
+          8.249608354456255,
+          8.48470424454063,
+          8.721143851686158,
+          8.95892931949448,
+          9.197852103372432,
+          9.437449252921574,
+          9.677487712491248
+        ],
+        "tuned_factor": 1.0,
+        "tuned_design": {
+          "pv_mw": 48.46395669485977,
+          "wind_mw": 20.88713194232684,
+          "battery_mwh": 0.00017808405591779607,
+          "electrolyser_mw": 24.160170177669556,
+          "tank_kg": 8810.95390172871
+        },
+        "tuned_validation_mean_lcoh": 5.774983743682517,
+        "fixed_10_validation_mean_lcoh": 5.88756670621296,
+        "grid_expanded_to": [
+          0.8,
+          2.0
+        ]
+      },
+      "test": {
+        "nominal": {
+          "lcoh": {
+            "mean": 5.535888421237131,
+            "std": 0.6907637845123733,
+            "p10": 4.670669360521125,
+            "p50": 5.500748651426987,
+            "p90": 6.436834568290739,
+            "min": 3.634731391608799,
+            "max": 8.345944734242796,
+            "cvar90": 6.825241677444239
+          },
+          "mean_unmet_kg_per_year": 105072.70177518972,
+          "mean_served_fraction": 0.9413818480295889,
+          "mean_annual_cost_eur": 9695104.304992039,
+          "mean_penalty_cost_eur": 1260872.421302277,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.266176497455584,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 4.985304159949019,
+          "price_of_robustness_eur_per_kg": 0.0,
+          "price_of_robustness_relative": 0.0,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 6.825241677444239,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 0
+          }
+        },
+        "averaged_year": {
+          "lcoh": {
+            "mean": 5.8082295743447405,
+            "std": 0.7119244686272403,
+            "p10": 4.906077416395067,
+            "p50": 5.774506927042927,
+            "p90": 6.741698994871975,
+            "min": 3.8494671193491734,
+            "max": 8.747646884528264,
+            "cvar90": 7.134274618855432
+          },
+          "mean_unmet_kg_per_year": 162011.8523647056,
+          "mean_served_fraction": 0.9092409977784363,
+          "mean_annual_cost_eur": 10180577.836659225,
+          "mean_penalty_cost_eur": 1944142.2283764672,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.595584561423033,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 4.772462974675719,
+          "price_of_robustness_eur_per_kg": 0.32940806396744904,
+          "price_of_robustness_relative": 0.06255165661967586,
+          "benefit_mean_eur_per_kg": -0.2723411531076092,
+          "benefit_cvar90_eur_per_kg": -0.30903294141119364,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.27234115310760937,
+            "mean_diff_se": 0.001170317144726399,
+            "mean_diff_ci95": [
+              0.2700473315039456,
+              0.2746349747112731
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 7.134274618855432,
+            "cvar90_diff_eur_per_kg": 0.30903294141119364,
+            "cvar90_diff_se": 0.004271090361412458,
+            "cvar90_diff_ci95": [
+              0.3008956297558393,
+              0.3169922383324713
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "expected": {
+          "lcoh": {
+            "mean": 5.537350407974374,
+            "std": 0.674782946074316,
+            "p10": 4.690172849971803,
+            "p50": 5.5061499857763065,
+            "p90": 6.424052236536502,
+            "min": 3.6820778008236226,
+            "max": 8.283648355973385,
+            "cvar90": 6.795266115988608
+          },
+          "mean_unmet_kg_per_year": 127326.34268981846,
+          "mean_served_fraction": 0.9287389337280987,
+          "mean_annual_cost_eur": 9699894.795127187,
+          "mean_penalty_cost_eur": 1527916.1122778214,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.298955641155785,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 5.055916292585666,
+          "price_of_robustness_eur_per_kg": 0.03277914370020074,
+          "price_of_robustness_relative": 0.006224467356162175,
+          "benefit_mean_eur_per_kg": -0.0014619867372429596,
+          "benefit_cvar90_eur_per_kg": 0.02997556145563074,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0014619867372433512,
+            "mean_diff_se": 0.00046906906578952863,
+            "mean_diff_ci95": [
+              0.000542611368295875,
+              0.0023813621061908275
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 6.795266115988608,
+            "cvar90_diff_eur_per_kg": -0.02997556145563074,
+            "cvar90_diff_se": 0.001462427655343915,
+            "cvar90_diff_ci95": [
+              -0.032662220548592955,
+              -0.02700731185674601
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "cvar90": {
+          "lcoh": {
+            "mean": 5.579452743149872,
+            "std": 0.6620942865223817,
+            "p10": 4.74615325420256,
+            "p50": 5.548477160817221,
+            "p90": 6.449765395499394,
+            "min": 3.6635709544751087,
+            "max": 8.273927320076943,
+            "cvar90": 6.811325195444702
+          },
+          "mean_unmet_kg_per_year": 156851.94956808587,
+          "mean_served_fraction": 0.9119813087498274,
+          "mean_annual_cost_eur": 9776703.725957809,
+          "mean_penalty_cost_eur": 1882223.3948170303,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.357877826402202,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 5.1279529996502715,
+          "price_of_robustness_eur_per_kg": 0.09170132894661798,
+          "price_of_robustness_relative": 0.01741326539110958,
+          "benefit_mean_eur_per_kg": -0.043564321912740844,
+          "benefit_cvar90_eur_per_kg": 0.013916481999536323,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.043564321912740886,
+            "mean_diff_se": 0.0009476570316166711,
+            "mean_diff_ci95": [
+              0.04170691413077221,
+              0.04542172969470956
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 6.811325195444702,
+            "cvar90_diff_eur_per_kg": -0.013916481999536323,
+            "cvar90_diff_se": 0.0029313736380093057,
+            "cvar90_diff_ci95": [
+              -0.02005086671478058,
+              -0.008394684778779384
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "minmax_regret": {
+          "lcoh": {
+            "mean": 5.568518491198021,
+            "std": 0.6787918249177691,
+            "p10": 4.727050065645859,
+            "p50": 5.540077754312216,
+            "p90": 6.451435804474244,
+            "min": 3.686581768363054,
+            "max": 8.281624763580808,
+            "cvar90": 6.837710082762622
+          },
+          "mean_unmet_kg_per_year": 108147.61308040356,
+          "mean_served_fraction": 0.9394691741613016,
+          "mean_annual_cost_eur": 9748881.23342712,
+          "mean_penalty_cost_eur": 1297771.3569648426,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.348705461846542,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 5.048166041618175,
+          "price_of_robustness_eur_per_kg": 0.08252896439095814,
+          "price_of_robustness_relative": 0.01567151507945717,
+          "benefit_mean_eur_per_kg": -0.032630069960889685,
+          "benefit_cvar90_eur_per_kg": -0.012468405318383446,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.03263006996088842,
+            "mean_diff_se": 0.0006912637666476272,
+            "mean_diff_ci95": [
+              0.03127519297825907,
+              0.03398494694351777
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 6.837710082762622,
+            "cvar90_diff_eur_per_kg": 0.012468405318383446,
+            "cvar90_diff_se": 0.0027311094801806177,
+            "cvar90_diff_ci95": [
+              0.0069243720682977015,
+              0.017892634174904314
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "rule_tuned": {
+          "lcoh": {
+            "mean": 5.535888421237131,
+            "std": 0.6907637845123733,
+            "p10": 4.670669360521125,
+            "p50": 5.500748651426987,
+            "p90": 6.436834568290739,
+            "min": 3.634731391608799,
+            "max": 8.345944734242796,
+            "cvar90": 6.825241677444239
+          },
+          "mean_unmet_kg_per_year": 105072.70177518972,
+          "mean_served_fraction": 0.9413818480295889,
+          "mean_annual_cost_eur": 9695104.304992039,
+          "mean_penalty_cost_eur": 1260872.421302277,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.266176497455584,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 4.985304159949019,
+          "price_of_robustness_eur_per_kg": 0.0,
+          "price_of_robustness_relative": 0.0,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 6.825241677444239,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "worst_single_year": {
+          "lcoh": {
+            "mean": 5.607682883476153,
+            "std": 0.6639050992004407,
+            "p10": 4.772535683637333,
+            "p50": 5.577312557581578,
+            "p90": 6.482124806262199,
+            "min": 3.6833076546624053,
+            "max": 8.252305573964993,
+            "cvar90": 6.843344079728275
+          },
+          "mean_unmet_kg_per_year": 154157.32702784098,
+          "mean_served_fraction": 0.9135141456693214,
+          "mean_annual_cost_eur": 9825748.529369375,
+          "mean_penalty_cost_eur": 1849887.924334092,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 5.3836432039052236,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 5.134764531024764,
+          "price_of_robustness_eur_per_kg": 0.11746670644963952,
+          "price_of_robustness_relative": 0.02230588103273693,
+          "benefit_mean_eur_per_kg": -0.07179446223902186,
+          "benefit_cvar90_eur_per_kg": -0.018102402284036145,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.07179446223902185,
+            "mean_diff_se": 0.0008923828217009717,
+            "mean_diff_ci95": [
+              0.07004539190848794,
+              0.07354353256955576
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 6.825241677444239,
+            "cvar90_comp": 6.843344079728275,
+            "cvar90_diff_eur_per_kg": 0.018102402284036145,
+            "cvar90_diff_se": 0.0029093446891297987,
+            "cvar90_diff_ci95": [
+              0.012561652374992205,
+              0.023803052907774604
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "averaging_effect": {
+          "nominal_lcoh_under_averaged_year": 4.985304159949019,
+          "averaged_year_optimum_lcoh_under_averaged_year": 4.772462974675719,
+          "apparent_benefit_of_averaged_year_optimum": 0.21284118527329987,
+          "actual_test_mean_benefit_of_averaged_year_optimum": -0.2723411531076092,
+          "apparent_minus_actual_benefit": 0.4851823383809091,
+          "nominal_lcoh_under_typical_year": 5.266176497455584,
+          "averaged_year_optimum_lcoh_under_typical_year": 5.595584561423033,
+          "averaged_year_optimum_test_mean_minus_nominal": 0.2723411531076092,
+          "averaged_year_optimum_test_cvar90_minus_nominal": 0.30903294141119364,
+          "robust_benefit_if_baseline_were_averaged_year": {
+            "expected": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.0014619867372429596,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.27087916637036624,
+              "averaging_only_overstatement_mean": 0.2723411531076092,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.02997556145563074,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.3390085028668244,
+              "averaging_only_overstatement_cvar90": 0.30903294141119364
+            },
+            "cvar90": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.043564321912740844,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.22877683119486836,
+              "averaging_only_overstatement_mean": 0.2723411531076092,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.013916481999536323,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.32294942341072996,
+              "averaging_only_overstatement_cvar90": 0.30903294141119364
+            },
+            "minmax_regret": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.032630069960889685,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.23971108314671952,
+              "averaging_only_overstatement_mean": 0.2723411531076092,
+              "true_benefit_cvar90_vs_typical_year_nominal": -0.012468405318383446,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.2965645360928102,
+              "averaging_only_overstatement_cvar90": 0.30903294141119364
+            }
+          }
+        },
+        "single_year_luck": {
+          "per_year": {
+            "2010": {
+              "mean": 5.569768625887278,
+              "cvar90": 6.870452164484835
+            },
+            "2011": {
+              "mean": 5.607682883476153,
+              "cvar90": 6.843344079728275
+            },
+            "2012": {
+              "mean": 5.542505602467608,
+              "cvar90": 6.832238696913457
+            },
+            "2013": {
+              "mean": 5.5749282580901705,
+              "cvar90": 6.838538084917922
+            },
+            "2014": {
+              "mean": 5.575386254656374,
+              "cvar90": 6.897954649398261
+            },
+            "2015": {
+              "mean": 5.551375261394351,
+              "cvar90": 6.820668875009129
+            },
+            "2016": {
+              "mean": 5.5359284902900825,
+              "cvar90": 6.825434436777344
+            }
+          },
+          "worst_year_by_mean": 2011,
+          "worst_year_design": {
+            "pv_mw": 58.39988818009243,
+            "wind_mw": 12.74796287198779,
+            "battery_mwh": 1.945529140241872e-05,
+            "electrolyser_mw": 26.00333068865482,
+            "tank_kg": 4056.7554449262384
+          },
+          "mean_min": 5.5359284902900825,
+          "mean_max": 5.607682883476153,
+          "cvar90_min": 6.820668875009129,
+          "cvar90_max": 6.897954649398261
+        }
+      },
+      "single_year_luck": {
+        "years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016
+        ],
+        "per_year_optimisation": {
+          "2010": {
+            "nominal_cost_eur_per_kg": 4.910725710975249,
+            "design": {
+              "pv_mw": 47.20290830406548,
+              "wind_mw": 18.611669785129887,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 24.55122149111393,
+              "tank_kg": 12847.860018542722
+            }
+          },
+          "2011": {
+            "nominal_cost_eur_per_kg": 5.555226015710807,
+            "design": {
+              "pv_mw": 58.39988818009243,
+              "wind_mw": 12.74796287198779,
+              "battery_mwh": 1.945529140241872e-05,
+              "electrolyser_mw": 26.00333068865482,
+              "tank_kg": 4056.7554449262384
+            }
+          },
+          "2012": {
+            "nominal_cost_eur_per_kg": 5.17796723705921,
+            "design": {
+              "pv_mw": 50.80095353132254,
+              "wind_mw": 19.791282565236358,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 25.45953652445277,
+              "tank_kg": 8690.241121320109
+            }
+          },
+          "2013": {
+            "nominal_cost_eur_per_kg": 5.213184350746733,
+            "design": {
+              "pv_mw": 44.615052003305586,
+              "wind_mw": 22.12522134320707,
+              "battery_mwh": 6.293025620457169e-05,
+              "electrolyser_mw": 23.402020474162295,
+              "tank_kg": 5833.959672285342
+            }
+          },
+          "2014": {
+            "nominal_cost_eur_per_kg": 5.111179325346517,
+            "design": {
+              "pv_mw": 46.29233341126058,
+              "wind_mw": 22.011541548910927,
+              "battery_mwh": 0.00011755021785514005,
+              "electrolyser_mw": 24.048897171970268,
+              "tank_kg": 14866.653384454316
+            }
+          },
+          "2015": {
+            "nominal_cost_eur_per_kg": 5.486109849309638,
+            "design": {
+              "pv_mw": 51.95290770703387,
+              "wind_mw": 16.734664486508606,
+              "battery_mwh": 0.00013118493024883533,
+              "electrolyser_mw": 24.20911738292901,
+              "tank_kg": 6893.010415037208
+            }
+          },
+          "2016": {
+            "nominal_cost_eur_per_kg": 5.2661752552196734,
+            "design": {
+              "pv_mw": 48.43254698099107,
+              "wind_mw": 20.90940746115985,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 24.158732369282184,
+              "tank_kg": 8829.577443879494
+            }
+          }
+        },
+        "test": {
+          "per_year": {
+            "2010": {
+              "mean": 5.569768625887278,
+              "cvar90": 6.870452164484835
+            },
+            "2011": {
+              "mean": 5.607682883476153,
+              "cvar90": 6.843344079728275
+            },
+            "2012": {
+              "mean": 5.542505602467608,
+              "cvar90": 6.832238696913457
+            },
+            "2013": {
+              "mean": 5.5749282580901705,
+              "cvar90": 6.838538084917922
+            },
+            "2014": {
+              "mean": 5.575386254656374,
+              "cvar90": 6.897954649398261
+            },
+            "2015": {
+              "mean": 5.551375261394351,
+              "cvar90": 6.820668875009129
+            },
+            "2016": {
+              "mean": 5.5359284902900825,
+              "cvar90": 6.825434436777344
+            }
+          },
+          "worst_year_by_mean": 2011,
+          "worst_year_design": {
+            "pv_mw": 58.39988818009243,
+            "wind_mw": 12.74796287198779,
+            "battery_mwh": 1.945529140241872e-05,
+            "electrolyser_mw": 26.00333068865482,
+            "tank_kg": 4056.7554449262384
+          },
+          "mean_min": 5.5359284902900825,
+          "mean_max": 5.607682883476153,
+          "cvar90_min": 6.820668875009129,
+          "cvar90_max": 6.897954649398261
+        }
+      },
+      "penalty_sensitivity": {
+        "4.0": {
+          "lcoh_eur_per_kg": 4.0,
+          "served_fraction": 0.0,
+          "design": {
+            "pv_mw": 5.51063297041548e-17,
+            "wind_mw": 9.835660583161711e-18,
+            "battery_mwh": 1.3249131115329913e-15,
+            "electrolyser_mw": 1.1599140743522981e-18,
+            "tank_kg": 4.713769121258157e-15
+          },
+          "optimiser_best_cost": 4.0
+        },
+        "8.0": {
+          "lcoh_eur_per_kg": 4.935619192367252,
+          "served_fraction": 0.8764618601050461,
+          "design": {
+            "pv_mw": 47.474819696538894,
+            "wind_mw": 14.578738176108228,
+            "battery_mwh": 0.00013439389350704286,
+            "electrolyser_mw": 23.909029607184902,
+            "tank_kg": 5304.72564225263
+          },
+          "optimiser_best_cost": 4.935619192367252
+        },
+        "12.0": {
+          "lcoh_eur_per_kg": 5.266176497455584,
+          "served_fraction": 0.9391365027543305,
+          "design": {
+            "pv_mw": 48.46395669485977,
+            "wind_mw": 20.88713194232684,
+            "battery_mwh": 0.00017808405591779607,
+            "electrolyser_mw": 24.160170177669556,
+            "tank_kg": 8810.95390172871
+          },
+          "optimiser_best_cost": 5.266176497455584
+        },
+        "20.0": {
+          "lcoh_eur_per_kg": 5.589775804383071,
+          "served_fraction": 0.9747614187209257,
+          "design": {
+            "pv_mw": 56.573045259958626,
+            "wind_mw": 21.414759719835878,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 26.631879715130708,
+            "tank_kg": 13490.902353100057
+          },
+          "optimiser_best_cost": 5.589775804383071
+        },
+        "32.0": {
+          "lcoh_eur_per_kg": 5.866669551657317,
+          "served_fraction": 0.9791967405406671,
+          "design": {
+            "pv_mw": 54.01149891832663,
+            "wind_mw": 23.799854428427956,
+            "battery_mwh": 0.0016089527671862816,
+            "electrolyser_mw": 25.06259936362213,
+            "tank_kg": 18039.551302035954
+          },
+          "optimiser_best_cost": 5.866669551657317
+        }
+      },
+      "sobol": {
+        "design": "expected",
+        "n_base": 1024,
+        "n_evaluations": 14336,
+        "seed": 555,
+        "weather_years": [
+          2017,
+          2018,
+          2019
+        ],
+        "names": [
+          "renewable_capex_mult",
+          "battery_capex",
+          "electrolyser_capex",
+          "discount_rate",
+          "lifetime",
+          "sec",
+          "degradation",
+          "battery_eff_rt",
+          "pv_bias",
+          "wind_bias",
+          "demand_level",
+          "weather_year"
+        ],
+        "S1": [
+          0.24862035755293688,
+          2.4798534678520417e-12,
+          0.0674560722896699,
+          0.3372823060895111,
+          0.10661324914217915,
+          0.11329422704734977,
+          0.005503780416364943,
+          0.0,
+          0.022716680026936394,
+          0.03513164533590403,
+          0.005287744457710633,
+          0.0033463294133695273
+        ],
+        "ST": [
+          0.25082519596238645,
+          4.722110334193082e-18,
+          0.0701296442313869,
+          0.3391557148497313,
+          0.11119650368294165,
+          0.1282592338821713,
+          0.007572021804938949,
+          1.9153830616880056e-19,
+          0.029896467200074456,
+          0.0396673364213551,
+          0.020078102301166224,
+          0.004881859197051376
+        ],
+        "variance": 0.4689152463467947,
+        "note": "Weather year is a discrete uniform factor over 2017-2019 mapped from a unit-cube QMC coordinate; continuous inputs use inverse-CDF marginals."
+      },
+      "reference_scenario_costs": [
+        4.553141381640056,
+        7.001138482833158,
+        5.04084803140881,
+        5.724203194150956,
+        5.804965092207558,
+        4.893448074955733,
+        5.244385946828487,
+        5.075542764008902,
+        6.223568907235642,
+        7.058779843858068,
+        5.447539666131937,
+        5.269540311986586,
+        5.561724723931041,
+        4.384988465121417,
+        6.095124593840585,
+        4.205411166544268,
+        4.48935905959031,
+        5.44578836126144,
+        6.014853470742058,
+        4.902819878860596,
+        7.048847556980572,
+        6.21590645733744,
+        6.753578026199644,
+        6.139706768290153,
+        5.625039001474402,
+        6.071258124608196,
+        6.404499172063152,
+        4.9784387958361185,
+        4.710979084666603,
+        5.172472349037897,
+        5.557300907701246,
+        5.695396326475877,
+        6.070820864207694,
+        5.997942300864154,
+        4.1417936334177,
+        7.01265532367721,
+        5.050232728741585,
+        5.786224556359768,
+        5.809472104468244,
+        5.317399679854297,
+        5.6868284969079586,
+        4.601626456654671,
+        5.359328272384125,
+        6.2945923014350065,
+        5.846540863486636,
+        3.95184791929853,
+        6.017680017201587,
+        6.877502772964351,
+        5.290703783988874,
+        6.639486609113441,
+        7.212236020248292,
+        5.1783272378106355,
+        6.344410171509545,
+        5.164381884696539,
+        5.0250511701520235,
+        6.213162417567853,
+        5.014260111865073,
+        5.397327617091579,
+        4.868017172144483,
+        7.20689241271933,
+        5.6048343573065456,
+        5.289896417281351,
+        5.647211462133216,
+        5.53504120500294,
+        6.133991847812427,
+        5.470459410102886,
+        6.086966932866505,
+        6.263015817803192,
+        5.103003721253534,
+        5.0012787229215645
+      ],
+      "regret_check": {
+        "min_regret_over_all_designs_eur_per_kg": 0.00523265501465886,
+        "max_regret_of_minmax_design_eur_per_kg": 0.5167239776566133,
+        "non_negative": true,
+        "n_scenarios": 70
+      },
+      "validation": {
+        "nominal": {
+          "lcoh": {
+            "mean": 5.774983743682517,
+            "std": 0.7227417571961261,
+            "p10": 4.872410529319187,
+            "p50": 5.728337042015914,
+            "p90": 6.695521201049478,
+            "min": 3.616078302264026,
+            "max": 8.593299367212039,
+            "cvar90": 7.113641838210656
+          },
+          "mean_unmet_kg_per_year": 139888.3423673467,
+          "mean_served_fraction": 0.9216007896732521,
+          "mean_annual_cost_eur": 10115653.727058731,
+          "mean_penalty_cost_eur": 1678660.1084081603,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.113641838210656,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 0
+          }
+        },
+        "averaged_year": {
+          "lcoh": {
+            "mean": 6.098060964998636,
+            "std": 0.771691707527363,
+            "p10": 5.115941675129598,
+            "p50": 6.051581591219602,
+            "p90": 7.107278347525739,
+            "min": 3.7957926586423802,
+            "max": 8.930491729291,
+            "cvar90": 7.504021617434447
+          },
+          "mean_unmet_kg_per_year": 204349.84584874072,
+          "mean_served_fraction": 0.8852451873483651,
+          "mean_annual_cost_eur": 10691576.567196375,
+          "mean_penalty_cost_eur": 2452198.1501848884,
+          "benefit_mean_eur_per_kg": -0.3230772213161188,
+          "benefit_cvar90_eur_per_kg": -0.3903797792237915,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.32307722131611927,
+            "mean_diff_se": 0.005081802566757495,
+            "mean_diff_ci95": [
+              0.31311688828527456,
+              0.33303755434696397
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.504021617434447,
+            "cvar90_diff_eur_per_kg": 0.3903797792237915,
+            "cvar90_diff_se": 0.016761201239944748,
+            "cvar90_diff_ci95": [
+              0.358967275863295,
+              0.42347615021409285
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "expected": {
+          "lcoh": {
+            "mean": 5.753883620422283,
+            "std": 0.7008773507674951,
+            "p10": 4.882052859422548,
+            "p50": 5.710913466046625,
+            "p90": 6.643215453866229,
+            "min": 3.6278954966836316,
+            "max": 8.520506276069918,
+            "cvar90": 7.044601391067042
+          },
+          "mean_unmet_kg_per_year": 158780.65295813623,
+          "mean_served_fraction": 0.9108273567390824,
+          "mean_annual_cost_eur": 10079924.792031933,
+          "mean_penalty_cost_eur": 1905367.8354976345,
+          "benefit_mean_eur_per_kg": 0.021100123260233694,
+          "benefit_cvar90_eur_per_kg": 0.0690404471436139,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.021100123260233954,
+            "mean_diff_se": 0.0014697749843407993,
+            "mean_diff_ci95": [
+              -0.023980882229541922,
+              -0.018219364290925986
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.044601391067042,
+            "cvar90_diff_eur_per_kg": -0.0690404471436139,
+            "cvar90_diff_se": 0.004635253413931137,
+            "cvar90_diff_ci95": [
+              -0.07756813258457407,
+              -0.059375110299694694
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "cvar90": {
+          "lcoh": {
+            "mean": 5.773678797016964,
+            "std": 0.6839927582789406,
+            "p10": 4.930306225672765,
+            "p50": 5.735727575795995,
+            "p90": 6.638722828301589,
+            "min": 3.6907821343624057,
+            "max": 8.45286953737554,
+            "cvar90": 7.024221172577368
+          },
+          "mean_unmet_kg_per_year": 185003.23214833194,
+          "mean_served_fraction": 0.8959188569904541,
+          "mean_annual_cost_eur": 10116927.75277379,
+          "mean_penalty_cost_eur": 2220038.785779983,
+          "benefit_mean_eur_per_kg": 0.0013049466655532527,
+          "benefit_cvar90_eur_per_kg": 0.08942066563328765,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.0013049466655543083,
+            "mean_diff_se": 0.002957918431395113,
+            "mean_diff_ci95": [
+              -0.00710246679108873,
+              0.004492573459980114
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.024221172577368,
+            "cvar90_diff_eur_per_kg": -0.08942066563328765,
+            "cvar90_diff_se": 0.00993288160801112,
+            "cvar90_diff_ci95": [
+              -0.10507126461553654,
+              -0.06704871645488822
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "minmax_regret": {
+          "lcoh": {
+            "mean": 5.783601682769899,
+            "std": 0.7066087112872728,
+            "p10": 4.933632732453219,
+            "p50": 5.741781043218886,
+            "p90": 6.67196569727197,
+            "min": 3.665966210602641,
+            "max": 8.697351063436816,
+            "cvar90": 7.101429189143398
+          },
+          "mean_unmet_kg_per_year": 139437.36138323092,
+          "mean_served_fraction": 0.9216825450813775,
+          "mean_annual_cost_eur": 10127014.344074747,
+          "mean_penalty_cost_eur": 1673248.336598771,
+          "benefit_mean_eur_per_kg": -0.008617939087382176,
+          "benefit_cvar90_eur_per_kg": 0.012212649067257608,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.008617939087382141,
+            "mean_diff_se": 0.002220038071784091,
+            "mean_diff_ci95": [
+              0.004266664466685323,
+              0.01296921370807896
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.101429189143398,
+            "cvar90_diff_eur_per_kg": -0.012212649067257608,
+            "cvar90_diff_se": 0.008989077255729325,
+            "cvar90_diff_ci95": [
+              -0.029594351975354982,
+              0.005729259421958934
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "rule_tuned": {
+          "lcoh": {
+            "mean": 5.774983743682517,
+            "std": 0.7227417571961261,
+            "p10": 4.872410529319187,
+            "p50": 5.728337042015914,
+            "p90": 6.695521201049478,
+            "min": 3.616078302264026,
+            "max": 8.593299367212039,
+            "cvar90": 7.113641838210656
+          },
+          "mean_unmet_kg_per_year": 139888.3423673467,
+          "mean_served_fraction": 0.9216007896732521,
+          "mean_annual_cost_eur": 10115653.727058731,
+          "mean_penalty_cost_eur": 1678660.1084081603,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.113641838210656,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "worst_single_year": {
+          "lcoh": {
+            "mean": 5.790040322332954,
+            "std": 0.683216754992025,
+            "p10": 4.951735915917639,
+            "p50": 5.750083245072969,
+            "p90": 6.6455506820642904,
+            "min": 3.7285957026872447,
+            "max": 8.480335757832705,
+            "cvar90": 7.041365238390919
+          },
+          "mean_unmet_kg_per_year": 180568.854985727,
+          "mean_served_fraction": 0.8984458141816178,
+          "mean_annual_cost_eur": 10145179.216782875,
+          "mean_penalty_cost_eur": 2166826.2598287235,
+          "benefit_mean_eur_per_kg": -0.015056578650437302,
+          "benefit_cvar90_eur_per_kg": 0.07227659981973655,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.015056578650438544,
+            "mean_diff_se": 0.0030233648714544847,
+            "mean_diff_ci95": [
+              0.009130783502387755,
+              0.020982373798489336
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 7.113641838210656,
+            "cvar90_comp": 7.041365238390919,
+            "cvar90_diff_eur_per_kg": -0.07227659981973655,
+            "cvar90_diff_se": 0.009542470167874538,
+            "cvar90_diff_ci95": [
+              -0.08899412608239661,
+              -0.05208571835636423
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        }
+      }
+    },
+    "west_texas": {
+      "label": "West Texas, USA",
+      "typical_year": 2013,
+      "optimizer": {
+        "nominal": {
+          "best_cost": 4.351744366680985,
+          "best_seed": 29,
+          "design": {
+            "pv_mw": 35.67721494820615,
+            "wind_mw": 20.00004341098461,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 20.56107634449628,
+            "tank_kg": 8894.930988463826
+          },
+          "spread": {
+            "seed_costs": [
+              4.351794174807062,
+              4.351744366680985,
+              4.351751813545743
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 35.721374525550836,
+                "wind_mw": 19.991840978419127,
+                "battery_mwh": 0.0030440940270684506,
+                "electrolyser_mw": 20.548343045665895,
+                "tank_kg": 8886.398948479304
+              },
+              {
+                "pv_mw": 35.67721494820615,
+                "wind_mw": 20.00004341098461,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 20.56107634449628,
+                "tank_kg": 8894.930988463826
+              },
+              {
+                "pv_mw": 35.67160607595561,
+                "wind_mw": 20.00278733077911,
+                "battery_mwh": 0.0008915936723053698,
+                "electrolyser_mw": 20.563371562674437,
+                "tank_kg": 8893.931299736278
+              }
+            ],
+            "cost_spread": 4.980812607691121e-05,
+            "relative_cost_spread": 1.1445504019228448e-05,
+            "design_range": {
+              "pv_mw": 0.04976844959522708,
+              "wind_mw": 0.010946352359983536,
+              "battery_mwh": 0.0030440940270684506,
+              "electrolyser_mw": 0.015028517008541797,
+              "tank_kg": 8.532039984522271
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.00033178966396818054,
+              "wind_mw": 0.00010946352359983536,
+              "battery_mwh": 1.0146980090228169e-05,
+              "electrolyser_mw": 0.00025047528347569664,
+              "tank_kg": 0.00014220066640870452
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.0013949645359784297,
+              "wind_mw": 0.0005473164300219208,
+              "battery_mwh": 3044094.0270684506,
+              "electrolyser_mw": 0.0007309207337564593,
+              "tank_kg": 0.0009592024935986348
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "averaged_year": {
+          "best_cost": 3.7612355677602403,
+          "best_seed": 11,
+          "design": {
+            "pv_mw": 21.05503207134564,
+            "wind_mw": 26.13652183204257,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 14.75577181451008,
+            "tank_kg": 4014.2826543667397
+          },
+          "spread": {
+            "seed_costs": [
+              3.7612355677602403,
+              3.7612393240653286,
+              3.7612466655078105
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 21.05503207134564,
+                "wind_mw": 26.13652183204257,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 14.75577181451008,
+                "tank_kg": 4014.2826543667397
+              },
+              {
+                "pv_mw": 21.026861135666863,
+                "wind_mw": 26.17748257240986,
+                "battery_mwh": 0.0016902023529997115,
+                "electrolyser_mw": 14.70738780353861,
+                "tank_kg": 4007.059963476647
+              },
+              {
+                "pv_mw": 20.941165857427777,
+                "wind_mw": 26.224329480404705,
+                "battery_mwh": 0.0007306236317253905,
+                "electrolyser_mw": 14.689191150269894,
+                "tank_kg": 4005.9959188729745
+              }
+            ],
+            "cost_spread": 1.10977475702434e-05,
+            "relative_cost_spread": 2.9505551463287092e-06,
+            "design_range": {
+              "pv_mw": 0.11386621391786278,
+              "wind_mw": 0.08780764836213706,
+              "battery_mwh": 0.0016902023529997115,
+              "electrolyser_mw": 0.0665806642401865,
+              "tank_kg": 8.286735493765264
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.0007591080927857518,
+              "wind_mw": 0.0008780764836213706,
+              "battery_mwh": 5.634007843332372e-06,
+              "electrolyser_mw": 0.0011096777373364416,
+              "tank_kg": 0.00013811225822942105
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.00540802851935934,
+              "wind_mw": 0.0033595766462883978,
+              "battery_mwh": 1690202.3529997114,
+              "electrolyser_mw": 0.004512177680513766,
+              "tank_kg": 0.002064312906504216
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "expected": {
+          "best_cost": 4.683457030396786,
+          "best_seed": 11,
+          "design": {
+            "pv_mw": 35.424752742352766,
+            "wind_mw": 19.581642419004165,
+            "battery_mwh": 1.276395412085147e-06,
+            "electrolyser_mw": 20.80158432890765,
+            "tank_kg": 8025.556593201088
+          },
+          "spread": {
+            "seed_costs": [
+              4.683457030396786,
+              4.683457312490649,
+              4.683457044496236
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 35.424752742352766,
+                "wind_mw": 19.581642419004165,
+                "battery_mwh": 1.276395412085147e-06,
+                "electrolyser_mw": 20.80158432890765,
+                "tank_kg": 8025.556593201088
+              },
+              {
+                "pv_mw": 35.41710766287723,
+                "wind_mw": 19.584685311430423,
+                "battery_mwh": 2.1074312567248338e-05,
+                "electrolyser_mw": 20.79878008801486,
+                "tank_kg": 8027.223780648367
+              },
+              {
+                "pv_mw": 35.41578079035162,
+                "wind_mw": 19.58333518064632,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 20.797129967218154,
+                "tank_kg": 8025.388085623709
+              }
+            ],
+            "cost_spread": 2.820938629355396e-07,
+            "relative_cost_spread": 6.023197291187087e-08,
+            "design_range": {
+              "pv_mw": 0.008971952001147088,
+              "wind_mw": 0.0030428924262579926,
+              "battery_mwh": 2.1074312567248338e-05,
+              "electrolyser_mw": 0.004454361689496977,
+              "tank_kg": 1.83569502465798
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 5.981301334098059e-05,
+              "wind_mw": 3.0428924262579927e-05,
+              "battery_mwh": 7.024770855749446e-08,
+              "electrolyser_mw": 7.423936149161628e-05,
+              "tank_kg": 3.0594917077632996e-05
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.00025326787928206177,
+              "wind_mw": 0.00015539515844211502,
+              "battery_mwh": 16.510802505017537,
+              "electrolyser_mw": 0.00021413569365996883,
+              "tank_kg": 0.00022873117936930422
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "cvar90": {
+          "best_cost": 5.802520273062851,
+          "best_seed": 47,
+          "design": {
+            "pv_mw": 35.709076612348376,
+            "wind_mw": 18.941921778755226,
+            "battery_mwh": 5.914767241231733e-06,
+            "electrolyser_mw": 21.11262737940861,
+            "tank_kg": 7063.148745675953
+          },
+          "spread": {
+            "seed_costs": [
+              5.802521415437581,
+              5.802520336095249,
+              5.802520273062851
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 35.74503119790553,
+                "wind_mw": 18.919137630302487,
+                "battery_mwh": 1.672888393364415e-05,
+                "electrolyser_mw": 21.119245226868564,
+                "tank_kg": 7061.462343517413
+              },
+              {
+                "pv_mw": 35.703829889711834,
+                "wind_mw": 18.946208279268227,
+                "battery_mwh": 8.383463450740539e-06,
+                "electrolyser_mw": 21.111144070498973,
+                "tank_kg": 7063.22366642773
+              },
+              {
+                "pv_mw": 35.709076612348376,
+                "wind_mw": 18.941921778755226,
+                "battery_mwh": 5.914767241231733e-06,
+                "electrolyser_mw": 21.11262737940861,
+                "tank_kg": 7063.148745675953
+              }
+            ],
+            "cost_spread": 1.14237472992329e-06,
+            "relative_cost_spread": 1.9687559837084483e-07,
+            "design_range": {
+              "pv_mw": 0.04120130819369905,
+              "wind_mw": 0.027070648965739963,
+              "battery_mwh": 1.0814116692412415e-05,
+              "electrolyser_mw": 0.008101156369590967,
+              "tank_kg": 1.7613229103171761
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.00027467538795799363,
+              "wind_mw": 0.00027070648965739965,
+              "battery_mwh": 3.604705564137472e-08,
+              "electrolyser_mw": 0.00013501927282651613,
+              "tank_kg": 2.93553818386196e-05
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.0011538049174716388,
+              "wind_mw": 0.0014291395182563634,
+              "battery_mwh": 1.8283249790503011,
+              "electrolyser_mw": 0.00038371142653197767,
+              "tank_kg": 0.0002493679481683654
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        },
+        "minmax_regret": {
+          "best_cost": 0.6717539160925483,
+          "best_seed": 29,
+          "design": {
+            "pv_mw": 34.67780145445294,
+            "wind_mw": 22.012292708199478,
+            "battery_mwh": 0.00022141010754125055,
+            "electrolyser_mw": 21.49146489150442,
+            "tank_kg": 5768.522259039783
+          },
+          "spread": {
+            "seed_costs": [
+              0.6718780287495179,
+              0.6717539160925483,
+              0.6722309367984809
+            ],
+            "seed_designs": [
+              {
+                "pv_mw": 34.26696166070741,
+                "wind_mw": 22.357156113330046,
+                "battery_mwh": 0.0,
+                "electrolyser_mw": 21.300839099246396,
+                "tank_kg": 5742.200682756003
+              },
+              {
+                "pv_mw": 34.67780145445294,
+                "wind_mw": 22.012292708199478,
+                "battery_mwh": 0.00022141010754125055,
+                "electrolyser_mw": 21.49146489150442,
+                "tank_kg": 5768.522259039783
+              },
+              {
+                "pv_mw": 34.455168960193944,
+                "wind_mw": 22.283058365184605,
+                "battery_mwh": 0.019058280739588047,
+                "electrolyser_mw": 21.27869937686941,
+                "tank_kg": 5712.4731349776275
+              }
+            ],
+            "cost_spread": 0.00047702070593258483,
+            "relative_cost_spread": 0.0007099005248973726,
+            "design_range": {
+              "pv_mw": 0.4108397937455308,
+              "wind_mw": 0.34486340513056746,
+              "battery_mwh": 0.019058280739588047,
+              "electrolyser_mw": 0.21276551463500937,
+              "tank_kg": 56.0491240621559
+            },
+            "design_range_fraction_of_bounds": {
+              "pv_mw": 0.002738931958303539,
+              "wind_mw": 0.0034486340513056745,
+              "battery_mwh": 6.352760246529349e-05,
+              "electrolyser_mw": 0.0035460919105834896,
+              "tank_kg": 0.0009341520677025982
+            },
+            "design_relative_range_to_best": {
+              "pv_mw": 0.011847342579809808,
+              "wind_mw": 0.015666855320441354,
+              "battery_mwh": 86.07683249527048,
+              "electrolyser_mw": 0.009900000568091363,
+              "tank_kg": 0.009716374756866366
+            }
+          },
+          "active_upper_bounds": [],
+          "variables_at_zero_lower_bound": [
+            "battery_mwh"
+          ]
+        }
+      },
+      "rule": {
+        "factors": [
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.45,
+          1.5,
+          1.55,
+          1.6,
+          1.65,
+          1.7,
+          1.75,
+          1.8,
+          1.85,
+          1.9,
+          1.95,
+          2.0
+        ],
+        "validation_mean_lcoh": [
+          5.179098705690038,
+          4.953384822677997,
+          4.799908989775825,
+          4.715180387164692,
+          4.694048983398889,
+          4.7287929067969,
+          4.810200051912597,
+          4.9275715304350935,
+          5.070776293483243,
+          5.232626076698849,
+          5.407205315657629,
+          5.5905708730044505,
+          5.781085925462194,
+          5.976502593678196,
+          6.175138271715258,
+          6.375885662110197,
+          6.577949834381069,
+          6.780790130181823,
+          6.984065832985732,
+          7.187617248121652,
+          7.391309221892027,
+          7.595074288166082,
+          7.798891699266164,
+          8.002788116572248,
+          8.206739525013012
+        ],
+        "tuned_factor": 1.0,
+        "tuned_design": {
+          "pv_mw": 35.67721494820615,
+          "wind_mw": 20.00004341098461,
+          "battery_mwh": 0.0,
+          "electrolyser_mw": 20.56107634449628,
+          "tank_kg": 8894.930988463826
+        },
+        "tuned_validation_mean_lcoh": 4.694048983398889,
+        "fixed_10_validation_mean_lcoh": 4.810200051912597,
+        "grid_expanded_to": [
+          0.8,
+          2.0
+        ]
+      },
+      "test": {
+        "nominal": {
+          "lcoh": {
+            "mean": 4.667785367516587,
+            "std": 0.603989626134388,
+            "p10": 3.9163871060182984,
+            "p50": 4.633323179237554,
+            "p90": 5.465370093840692,
+            "min": 2.8919096940767117,
+            "max": 7.078714956804994,
+            "cvar90": 5.794844214644534
+          },
+          "mean_unmet_kg_per_year": 85859.67258228893,
+          "mean_served_fraction": 0.9521466314737183,
+          "mean_annual_cost_eur": 8174880.142506514,
+          "mean_penalty_cost_eur": 1030316.0709874672,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.351744366680985,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 3.9404007739248113,
+          "price_of_robustness_eur_per_kg": 0.0,
+          "price_of_robustness_relative": 0.0,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 5.794844214644534,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 0
+          }
+        },
+        "averaged_year": {
+          "lcoh": {
+            "mean": 5.156829053151184,
+            "std": 0.6526049410511964,
+            "p10": 4.329244406073132,
+            "p50": 5.1310409203084575,
+            "p90": 6.016050284652801,
+            "min": 3.2122642649493502,
+            "max": 7.829898714938692,
+            "cvar90": 6.35092510483155
+          },
+          "mean_unmet_kg_per_year": 227965.54928259345,
+          "mean_served_fraction": 0.8718326255279746,
+          "mean_annual_cost_eur": 9051636.73007653,
+          "mean_penalty_cost_eur": 2735586.591391121,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.874625351143565,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 3.7612355677602403,
+          "price_of_robustness_eur_per_kg": 0.5228809844625797,
+          "price_of_robustness_relative": 0.120154342811587,
+          "benefit_mean_eur_per_kg": -0.48904368563459677,
+          "benefit_cvar90_eur_per_kg": -0.5560808901870162,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.48904368563459655,
+            "mean_diff_se": 0.0026442866860233692,
+            "mean_diff_ci95": [
+              0.48386088372999075,
+              0.49422648753920234
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 6.35092510483155,
+            "cvar90_diff_eur_per_kg": 0.5560808901870162,
+            "cvar90_diff_se": 0.007224978810377192,
+            "cvar90_diff_ci95": [
+              0.5431656639820261,
+              0.571183319350527
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "expected": {
+          "lcoh": {
+            "mean": 4.665366664055143,
+            "std": 0.6025623835359004,
+            "p10": 3.9150173028058948,
+            "p50": 4.629149951088806,
+            "p90": 5.462047951812675,
+            "min": 2.883015029336182,
+            "max": 7.097256366735807,
+            "cvar90": 5.7879032959911365
+          },
+          "mean_unmet_kg_per_year": 93207.45946173462,
+          "mean_served_fraction": 0.9479974834354156,
+          "mean_annual_cost_eur": 8171930.511444977,
+          "mean_penalty_cost_eur": 1118489.5135408153,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.360130517650166,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 3.907306745491836,
+          "price_of_robustness_eur_per_kg": 0.008386150969180939,
+          "price_of_robustness_relative": 0.001927078031832311,
+          "benefit_mean_eur_per_kg": 0.002418703461444238,
+          "benefit_cvar90_eur_per_kg": 0.006940918653397077,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.002418703461444141,
+            "mean_diff_se": 0.0002053185283547756,
+            "mean_diff_ci95": [
+              -0.0028211277770195014,
+              -0.0020162791458687808
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 5.7879032959911365,
+            "cvar90_diff_eur_per_kg": -0.006940918653397077,
+            "cvar90_diff_se": 0.0007065027547276122,
+            "cvar90_diff_ci95": [
+              -0.008313025043686783,
+              -0.0054425456896423545
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "cvar90": {
+          "lcoh": {
+            "mean": 4.67092043573362,
+            "std": 0.6011952885396749,
+            "p10": 3.920467538212254,
+            "p50": 4.6347091330513726,
+            "p90": 5.46178515497089,
+            "min": 2.8789423401473404,
+            "max": 7.112196495618284,
+            "cvar90": 5.789008381312478
+          },
+          "mean_unmet_kg_per_year": 100943.75145587127,
+          "mean_served_fraction": 0.943627194104966,
+          "mean_annual_cost_eur": 8182925.720721018,
+          "mean_penalty_cost_eur": 1211325.0174704553,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.368603684443864,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 3.8898550572784503,
+          "price_of_robustness_eur_per_kg": 0.016859317762878412,
+          "price_of_robustness_relative": 0.0038741516831644176,
+          "benefit_mean_eur_per_kg": -0.003135068217032355,
+          "benefit_cvar90_eur_per_kg": 0.005835833332055174,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.003135068217032113,
+            "mean_diff_se": 0.000399898038251037,
+            "mean_diff_ci95": [
+              0.0023512680620600807,
+              0.003918868372004145
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 5.789008381312478,
+            "cvar90_diff_eur_per_kg": -0.005835833332055174,
+            "cvar90_diff_se": 0.0012764300694522123,
+            "cvar90_diff_ci95": [
+              -0.008232316906758897,
+              -0.0032798610043844
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "minmax_regret": {
+          "lcoh": {
+            "mean": 4.7191454312370755,
+            "std": 0.6095897162778053,
+            "p10": 3.964629654395088,
+            "p50": 4.685387186775049,
+            "p90": 5.524684154894243,
+            "min": 2.8915510941081735,
+            "max": 7.242577917196872,
+            "cvar90": 5.853870742356616
+          },
+          "mean_unmet_kg_per_year": 80592.06356928954,
+          "mean_served_fraction": 0.9549964580839468,
+          "mean_annual_cost_eur": 8260998.0214452455,
+          "mean_penalty_cost_eur": 967104.7628314743,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.42462981416518,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 4.00316866020373,
+          "price_of_robustness_eur_per_kg": 0.0728854474841949,
+          "price_of_robustness_relative": 0.016748559047319134,
+          "benefit_mean_eur_per_kg": -0.05136006372048829,
+          "benefit_cvar90_eur_per_kg": -0.05902652771208228,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.05136006372048796,
+            "mean_diff_se": 0.0006601663268697011,
+            "mean_diff_ci95": [
+              0.05006613771982334,
+              0.05265398972115257
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 5.853870742356616,
+            "cvar90_diff_eur_per_kg": 0.05902652771208228,
+            "cvar90_diff_se": 0.002620058358523523,
+            "cvar90_diff_ci95": [
+              0.054415442225848154,
+              0.06423550450682203
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "rule_tuned": {
+          "lcoh": {
+            "mean": 4.667785367516587,
+            "std": 0.603989626134388,
+            "p10": 3.9163871060182984,
+            "p50": 4.633323179237554,
+            "p90": 5.465370093840692,
+            "min": 2.8919096940767117,
+            "max": 7.078714956804994,
+            "cvar90": 5.794844214644534
+          },
+          "mean_unmet_kg_per_year": 85859.67258228893,
+          "mean_served_fraction": 0.9521466314737183,
+          "mean_annual_cost_eur": 8174880.142506514,
+          "mean_penalty_cost_eur": 1030316.0709874672,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.351744366680985,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 3.9404007739248113,
+          "price_of_robustness_eur_per_kg": 0.0,
+          "price_of_robustness_relative": 0.0,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 5.794844214644534,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "worst_single_year": {
+          "lcoh": {
+            "mean": 4.7248679607092265,
+            "std": 0.6122045870802062,
+            "p10": 3.964507601937485,
+            "p50": 4.689923204663279,
+            "p90": 5.528791829439233,
+            "min": 2.9502363993913714,
+            "max": 7.151282362691762,
+            "cvar90": 5.8714915057231245
+          },
+          "mean_unmet_kg_per_year": 70740.36005459182,
+          "mean_served_fraction": 0.9607014223188531,
+          "mean_annual_cost_eur": 8272242.867186106,
+          "mean_penalty_cost_eur": 848884.3206551019,
+          "lcoh_under_nominal_assumptions_eur_per_kg": 4.404790711434312,
+          "lcoh_under_averaged_year_assumptions_eur_per_kg": 4.072376546940863,
+          "price_of_robustness_eur_per_kg": 0.05304634475332648,
+          "price_of_robustness_relative": 0.012189673906278687,
+          "benefit_mean_eur_per_kg": -0.05708259319263931,
+          "benefit_cvar90_eur_per_kg": -0.07664729107859092,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.05708259319263906,
+            "mean_diff_se": 0.000455102088927747,
+            "mean_diff_ci95": [
+              0.05619059309834067,
+              0.057974593286937444
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.794844214644534,
+            "cvar90_comp": 5.8714915057231245,
+            "cvar90_diff_eur_per_kg": 0.07664729107859092,
+            "cvar90_diff_se": 0.0013388781064770424,
+            "cvar90_diff_ci95": [
+              0.07410221250418428,
+              0.07920569896570884
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "averaging_effect": {
+          "nominal_lcoh_under_averaged_year": 3.9404007739248113,
+          "averaged_year_optimum_lcoh_under_averaged_year": 3.7612355677602403,
+          "apparent_benefit_of_averaged_year_optimum": 0.179165206164571,
+          "actual_test_mean_benefit_of_averaged_year_optimum": -0.48904368563459677,
+          "apparent_minus_actual_benefit": 0.6682088917991678,
+          "nominal_lcoh_under_typical_year": 4.351744366680985,
+          "averaged_year_optimum_lcoh_under_typical_year": 4.874625351143565,
+          "averaged_year_optimum_test_mean_minus_nominal": 0.48904368563459677,
+          "averaged_year_optimum_test_cvar90_minus_nominal": 0.5560808901870162,
+          "robust_benefit_if_baseline_were_averaged_year": {
+            "expected": {
+              "true_benefit_mean_vs_typical_year_nominal": 0.002418703461444238,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.491462389096041,
+              "averaging_only_overstatement_mean": 0.48904368563459677,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.006940918653397077,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.5630218088404133,
+              "averaging_only_overstatement_cvar90": 0.5560808901870162
+            },
+            "cvar90": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.003135068217032355,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.4859086174175644,
+              "averaging_only_overstatement_mean": 0.48904368563459677,
+              "true_benefit_cvar90_vs_typical_year_nominal": 0.005835833332055174,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.5619167235190714,
+              "averaging_only_overstatement_cvar90": 0.5560808901870162
+            },
+            "minmax_regret": {
+              "true_benefit_mean_vs_typical_year_nominal": -0.05136006372048829,
+              "apparent_benefit_mean_if_baseline_were_averaged_year_optimum": 0.4376836219141085,
+              "averaging_only_overstatement_mean": 0.48904368563459677,
+              "true_benefit_cvar90_vs_typical_year_nominal": -0.05902652771208228,
+              "apparent_benefit_cvar90_if_baseline_were_averaged_year_optimum": 0.49705436247493395,
+              "averaging_only_overstatement_cvar90": 0.5560808901870162
+            }
+          }
+        },
+        "single_year_luck": {
+          "per_year": {
+            "2010": {
+              "mean": 4.7248679607092265,
+              "cvar90": 5.8714915057231245
+            },
+            "2011": {
+              "mean": 4.684758028812894,
+              "cvar90": 5.810118548728915
+            },
+            "2012": {
+              "mean": 4.692592258858961,
+              "cvar90": 5.8406100578435955
+            },
+            "2013": {
+              "mean": 4.6677675310853495,
+              "cvar90": 5.794813245519518
+            },
+            "2014": {
+              "mean": 4.679199288324346,
+              "cvar90": 5.818256496987184
+            },
+            "2015": {
+              "mean": 4.700102358331094,
+              "cvar90": 5.81621772870737
+            },
+            "2016": {
+              "mean": 4.665972184663501,
+              "cvar90": 5.787708231675915
+            }
+          },
+          "worst_year_by_mean": 2010,
+          "worst_year_design": {
+            "pv_mw": 35.347860798875395,
+            "wind_mw": 20.51432203585491,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 20.537289439394204,
+            "tank_kg": 14756.04536323413
+          },
+          "mean_min": 4.665972184663501,
+          "mean_max": 4.7248679607092265,
+          "cvar90_min": 5.787708231675915,
+          "cvar90_max": 5.8714915057231245
+        }
+      },
+      "single_year_luck": {
+        "years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016
+        ],
+        "per_year_optimisation": {
+          "2010": {
+            "nominal_cost_eur_per_kg": 4.2535629855712545,
+            "design": {
+              "pv_mw": 35.347860798875395,
+              "wind_mw": 20.51432203585491,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 20.537289439394204,
+              "tank_kg": 14756.04536323413
+            }
+          },
+          "2011": {
+            "nominal_cost_eur_per_kg": 4.059098088231449,
+            "design": {
+              "pv_mw": 32.22886636942117,
+              "wind_mw": 19.80451176394842,
+              "battery_mwh": 7.522998274348013e-05,
+              "electrolyser_mw": 19.803202463077206,
+              "tank_kg": 6972.019511553424
+            }
+          },
+          "2012": {
+            "nominal_cost_eur_per_kg": 3.9596992949855325,
+            "design": {
+              "pv_mw": 34.427234051636596,
+              "wind_mw": 18.784174483412116,
+              "battery_mwh": 0.00013233626591500322,
+              "electrolyser_mw": 19.86225854277928,
+              "tank_kg": 11044.953178079199
+            }
+          },
+          "2013": {
+            "nominal_cost_eur_per_kg": 4.351740732096177,
+            "design": {
+              "pv_mw": 35.67431373627005,
+              "wind_mw": 19.999235405660507,
+              "battery_mwh": 7.66782595044664e-05,
+              "electrolyser_mw": 20.566346823415234,
+              "tank_kg": 8893.968828034398
+            }
+          },
+          "2014": {
+            "nominal_cost_eur_per_kg": 4.1430542441984795,
+            "design": {
+              "pv_mw": 34.46594370565742,
+              "wind_mw": 19.004295655830735,
+              "battery_mwh": 0.0,
+              "electrolyser_mw": 20.020881010671506,
+              "tank_kg": 10015.789403952944
+            }
+          },
+          "2015": {
+            "nominal_cost_eur_per_kg": 4.511201438039628,
+            "design": {
+              "pv_mw": 40.0726968258627,
+              "wind_mw": 16.000888602656147,
+              "battery_mwh": 0.00012904844609248222,
+              "electrolyser_mw": 22.524194704608913,
+              "tank_kg": 6699.199586626786
+            }
+          },
+          "2016": {
+            "nominal_cost_eur_per_kg": 4.209933077075137,
+            "design": {
+              "pv_mw": 34.17267894003835,
+              "wind_mw": 20.101216356065176,
+              "battery_mwh": 3.05600549198824e-06,
+              "electrolyser_mw": 20.10343449594974,
+              "tank_kg": 7628.584306143946
+            }
+          }
+        },
+        "test": {
+          "per_year": {
+            "2010": {
+              "mean": 4.7248679607092265,
+              "cvar90": 5.8714915057231245
+            },
+            "2011": {
+              "mean": 4.684758028812894,
+              "cvar90": 5.810118548728915
+            },
+            "2012": {
+              "mean": 4.692592258858961,
+              "cvar90": 5.8406100578435955
+            },
+            "2013": {
+              "mean": 4.6677675310853495,
+              "cvar90": 5.794813245519518
+            },
+            "2014": {
+              "mean": 4.679199288324346,
+              "cvar90": 5.818256496987184
+            },
+            "2015": {
+              "mean": 4.700102358331094,
+              "cvar90": 5.81621772870737
+            },
+            "2016": {
+              "mean": 4.665972184663501,
+              "cvar90": 5.787708231675915
+            }
+          },
+          "worst_year_by_mean": 2010,
+          "worst_year_design": {
+            "pv_mw": 35.347860798875395,
+            "wind_mw": 20.51432203585491,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 20.537289439394204,
+            "tank_kg": 14756.04536323413
+          },
+          "mean_min": 4.665972184663501,
+          "mean_max": 4.7248679607092265,
+          "cvar90_min": 5.787708231675915,
+          "cvar90_max": 5.8714915057231245
+        }
+      },
+      "penalty_sensitivity": {
+        "4.0": {
+          "lcoh_eur_per_kg": 3.534966342084132,
+          "served_fraction": 0.7163979028248286,
+          "design": {
+            "pv_mw": 20.54187139901982,
+            "wind_mw": 13.893561902757623,
+            "battery_mwh": 1.1210908823270529e-05,
+            "electrolyser_mw": 13.936631864866003,
+            "tank_kg": 1915.9880038088263
+          },
+          "optimiser_best_cost": 3.534966342084132
+        },
+        "8.0": {
+          "lcoh_eur_per_kg": 4.124880850990856,
+          "served_fraction": 0.9269844519266904,
+          "design": {
+            "pv_mw": 35.991381269628484,
+            "wind_mw": 16.450833255721843,
+            "battery_mwh": 0.00015372299250979656,
+            "electrolyser_mw": 20.936004899755854,
+            "tank_kg": 5785.358982689116
+          },
+          "optimiser_best_cost": 4.124880850990856
+        },
+        "12.0": {
+          "lcoh_eur_per_kg": 4.351744366680985,
+          "served_fraction": 0.9576342478784378,
+          "design": {
+            "pv_mw": 35.67721494820615,
+            "wind_mw": 20.00004341098461,
+            "battery_mwh": 0.0,
+            "electrolyser_mw": 20.56107634449628,
+            "tank_kg": 8894.930988463826
+          },
+          "optimiser_best_cost": 4.351744366680985
+        },
+        "20.0": {
+          "lcoh_eur_per_kg": 4.626734872674331,
+          "served_fraction": 0.9770430341951828,
+          "design": {
+            "pv_mw": 38.34420510248889,
+            "wind_mw": 21.12967857160054,
+            "battery_mwh": 4.707063020562785e-06,
+            "electrolyser_mw": 21.555629633103692,
+            "tank_kg": 13414.791260869888
+          },
+          "optimiser_best_cost": 4.626734872674331
+        },
+        "32.0": {
+          "lcoh_eur_per_kg": 4.856395658131876,
+          "served_fraction": 0.9824890667257203,
+          "design": {
+            "pv_mw": 39.406173967897274,
+            "wind_mw": 23.313068948361426,
+            "battery_mwh": 0.00010115351647039866,
+            "electrolyser_mw": 21.998254288164347,
+            "tank_kg": 9364.617900597348
+          },
+          "optimiser_best_cost": 4.856395658131876
+        }
+      },
+      "sobol": {
+        "design": "expected",
+        "n_base": 1024,
+        "n_evaluations": 14336,
+        "seed": 555,
+        "weather_years": [
+          2017,
+          2018,
+          2019
+        ],
+        "names": [
+          "renewable_capex_mult",
+          "battery_capex",
+          "electrolyser_capex",
+          "discount_rate",
+          "lifetime",
+          "sec",
+          "degradation",
+          "battery_eff_rt",
+          "pv_bias",
+          "wind_bias",
+          "demand_level",
+          "weather_year"
+        ],
+        "S1": [
+          0.2298722705721654,
+          6.019238784526286e-12,
+          0.05340662756457217,
+          0.30838058013075853,
+          0.09650890349524031,
+          0.10601291131587945,
+          0.005940855023614275,
+          0.0,
+          0.020046235807232977,
+          0.05200390303011348,
+          0.011037521448919698,
+          0.04204683688535136
+        ],
+        "ST": [
+          0.2306455738499425,
+          1.910051360123423e-17,
+          0.057365922448365685,
+          0.3110422557516684,
+          0.10253077615161091,
+          0.12053730290097951,
+          0.007088828649310516,
+          6.981498879333932e-19,
+          0.0195572985040472,
+          0.06976533201302432,
+          0.028295015188911036,
+          0.05091387365513804
+        ],
+        "variance": 0.3792819805266832,
+        "note": "Weather year is a discrete uniform factor over 2017-2019 mapped from a unit-cube QMC coordinate; continuous inputs use inverse-CDF marginals."
+      },
+      "reference_scenario_costs": [
+        3.460595362147841,
+        5.780583460590312,
+        4.002608346225932,
+        4.707982192927811,
+        5.0579057691783245,
+        3.8256252695776984,
+        4.275304632458227,
+        3.6445430412273265,
+        4.907214866662291,
+        5.765002699419458,
+        4.36082788245922,
+        4.0769459818978575,
+        4.270864694199256,
+        3.787682790841924,
+        5.0391086188866625,
+        3.1996066396044593,
+        3.742182202869364,
+        4.544130086142567,
+        4.815143969195966,
+        3.7312961842473906,
+        5.786418762623638,
+        4.5697515498089745,
+        5.079836708983735,
+        5.1663525291113634,
+        4.8954240666976645,
+        4.937097201452317,
+        5.224608281676488,
+        4.052892005108139,
+        3.7407749267993977,
+        4.310340723637264,
+        4.469077581968514,
+        4.553743921999019,
+        5.060029057750118,
+        4.430130388556444,
+        3.446216830099251,
+        5.660274193763131,
+        4.364759151897122,
+        5.056084353523092,
+        4.8775563946101395,
+        4.355869339674865,
+        4.953880278468422,
+        3.7541802645990927,
+        4.476942026900047,
+        5.393155291808004,
+        4.786998070052643,
+        3.393230688010602,
+        4.939932465413714,
+        5.71694946975142,
+        4.6024822310233775,
+        4.9049998718212375,
+        5.532878227320617,
+        4.258038467855571,
+        5.588678668630343,
+        4.317692532814742,
+        4.0933617502639,
+        4.90524254291089,
+        4.105773806237267,
+        4.523751689401157,
+        3.9044002736714005,
+        5.799300283132906,
+        4.480664253208343,
+        4.299621585873243,
+        4.125927388646827,
+        4.254708101603612,
+        4.776790215778965,
+        4.438928879983803,
+        4.970969694036273,
+        5.504111493248333,
+        3.8939330672738257,
+        4.056123056541052
+      ],
+      "regret_check": {
+        "min_regret_over_all_designs_eur_per_kg": 0.00027665357771144983,
+        "max_regret_of_minmax_design_eur_per_kg": 0.6717539160925483,
+        "non_negative": true,
+        "n_scenarios": 70
+      },
+      "validation": {
+        "nominal": {
+          "lcoh": {
+            "mean": 4.694048983398889,
+            "std": 0.6070806747429524,
+            "p10": 3.9506964560973508,
+            "p50": 4.653193657216338,
+            "p90": 5.471995193619269,
+            "min": 3.0696276116008874,
+            "max": 7.123177018127897,
+            "cvar90": 5.83370084566578
+          },
+          "mean_unmet_kg_per_year": 89598.04502588841,
+          "mean_served_fraction": 0.9500774258671058,
+          "mean_annual_cost_eur": 8222046.216566103,
+          "mean_penalty_cost_eur": 1075176.540310661,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 5.83370084566578,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 0
+          }
+        },
+        "averaged_year": {
+          "lcoh": {
+            "mean": 5.1904366412864835,
+            "std": 0.6683630286509987,
+            "p10": 4.351339315541906,
+            "p50": 5.169391385856249,
+            "p90": 6.062196672303228,
+            "min": 3.4169136849214343,
+            "max": 7.589615909534089,
+            "cvar90": 6.415271881262929
+          },
+          "mean_unmet_kg_per_year": 232686.90357403216,
+          "mean_served_fraction": 0.8691543483645096,
+          "mean_annual_cost_eur": 9110576.243378527,
+          "mean_penalty_cost_eur": 2792242.842888386,
+          "benefit_mean_eur_per_kg": -0.49638765788759454,
+          "benefit_cvar90_eur_per_kg": -0.5815710355971486,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.49638765788759287,
+            "mean_diff_se": 0.00802943999538508,
+            "mean_diff_ci95": [
+              0.48064995549663814,
+              0.5121253602785476
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 6.415271881262929,
+            "cvar90_diff_eur_per_kg": 0.5815710355971486,
+            "cvar90_diff_se": 0.023749360609763504,
+            "cvar90_diff_ci95": [
+              0.5386796475746563,
+              0.6241224569801145
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "expected": {
+          "lcoh": {
+            "mean": 4.690763358924005,
+            "std": 0.6054910944171895,
+            "p10": 3.9370427667222323,
+            "p50": 4.646325108568966,
+            "p90": 5.4637696361864965,
+            "min": 3.0803320083911565,
+            "max": 7.09802069488556,
+            "cvar90": 5.824770273589566
+          },
+          "mean_unmet_kg_per_year": 96822.10601993618,
+          "mean_served_fraction": 0.9459977246811548,
+          "mean_annual_cost_eur": 8217561.328047449,
+          "mean_penalty_cost_eur": 1161865.272239234,
+          "benefit_mean_eur_per_kg": 0.00328562447488423,
+          "benefit_cvar90_eur_per_kg": 0.008930572076214283,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": -0.003285624474885394,
+            "mean_diff_se": 0.0006296785548180996,
+            "mean_diff_ci95": [
+              -0.0045197944423288694,
+              -0.0020514545074419186
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 5.824770273589566,
+            "cvar90_diff_eur_per_kg": -0.008930572076214283,
+            "cvar90_diff_se": 0.0022601935421085097,
+            "cvar90_diff_ci95": [
+              -0.013303229190137511,
+              -0.0045454606905160014
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "cvar90": {
+          "lcoh": {
+            "mean": 4.694710991367135,
+            "std": 0.6038835861634472,
+            "p10": 3.9454060104878645,
+            "p50": 4.65473461601806,
+            "p90": 5.460753133328561,
+            "min": 3.09397695033901,
+            "max": 7.091560665025822,
+            "cvar90": 5.823185290890251
+          },
+          "mean_unmet_kg_per_year": 104322.55455126513,
+          "mean_served_fraction": 0.9417586001618197,
+          "mean_annual_cost_eur": 8225678.342716529,
+          "mean_penalty_cost_eur": 1251870.6546151815,
+          "benefit_mean_eur_per_kg": -0.0006620079682457813,
+          "benefit_cvar90_eur_per_kg": 0.010515554775529345,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0006620079682445979,
+            "mean_diff_se": 0.0012032902380930916,
+            "mean_diff_ci95": [
+              -0.0016964408984178614,
+              0.003020456834907057
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 5.823185290890251,
+            "cvar90_diff_eur_per_kg": -0.010515554775529345,
+            "cvar90_diff_se": 0.004045419260131921,
+            "cvar90_diff_ci95": [
+              -0.018028967122943707,
+              -0.002448781512041289
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "minmax_regret": {
+          "lcoh": {
+            "mean": 4.746877468364442,
+            "std": 0.6045099648419952,
+            "p10": 4.0071962125139695,
+            "p50": 4.703818705216706,
+            "p90": 5.52686063774194,
+            "min": 3.1123035163621373,
+            "max": 7.280578738938472,
+            "cvar90": 5.887705419226321
+          },
+          "mean_unmet_kg_per_year": 84494.44842910206,
+          "mean_served_fraction": 0.9528084678750145,
+          "mean_annual_cost_eur": 8310189.292501895,
+          "mean_penalty_cost_eur": 1013933.3811492247,
+          "benefit_mean_eur_per_kg": -0.052828484965552924,
+          "benefit_cvar90_eur_per_kg": -0.054004573560540337,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.052828484965552466,
+            "mean_diff_se": 0.002273672559451926,
+            "mean_diff_ci95": [
+              0.04837208674902669,
+              0.05728488318207824
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 5.887705419226321,
+            "cvar90_diff_eur_per_kg": 0.054004573560540337,
+            "cvar90_diff_se": 0.008642467605690972,
+            "cvar90_diff_ci95": [
+              0.037826202121260026,
+              0.07152083593887855
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        },
+        "rule_tuned": {
+          "lcoh": {
+            "mean": 4.694048983398889,
+            "std": 0.6070806747429524,
+            "p10": 3.9506964560973508,
+            "p50": 4.653193657216338,
+            "p90": 5.471995193619269,
+            "min": 3.0696276116008874,
+            "max": 7.123177018127897,
+            "cvar90": 5.83370084566578
+          },
+          "mean_unmet_kg_per_year": 89598.04502588841,
+          "mean_served_fraction": 0.9500774258671058,
+          "mean_annual_cost_eur": 8222046.216566103,
+          "mean_penalty_cost_eur": 1075176.540310661,
+          "benefit_mean_eur_per_kg": 0.0,
+          "benefit_cvar90_eur_per_kg": 0.0,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.0,
+            "mean_diff_se": 0.0,
+            "mean_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "mean_diff_distinguishable": false,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 5.83370084566578,
+            "cvar90_diff_eur_per_kg": 0.0,
+            "cvar90_diff_se": 0.0,
+            "cvar90_diff_ci95": [
+              0.0,
+              0.0
+            ],
+            "cvar90_diff_distinguishable": false,
+            "n_bootstrap": 500
+          }
+        },
+        "worst_single_year": {
+          "lcoh": {
+            "mean": 4.753711411242544,
+            "std": 0.6180196814771362,
+            "p10": 3.992127992202393,
+            "p50": 4.720238006358512,
+            "p90": 5.567615424364828,
+            "min": 3.074415027923827,
+            "max": 7.217440564388649,
+            "cvar90": 5.918756897754086
+          },
+          "mean_unmet_kg_per_year": 74881.23001979788,
+          "mean_served_fraction": 0.9584197133088169,
+          "mean_annual_cost_eur": 8324305.676334496,
+          "mean_penalty_cost_eur": 898574.7602375746,
+          "benefit_mean_eur_per_kg": -0.05966242784365505,
+          "benefit_cvar90_eur_per_kg": -0.08505605208830591,
+          "paired_vs_nominal": {
+            "mean_diff_eur_per_kg": 0.05966242784365408,
+            "mean_diff_se": 0.0013172018356947433,
+            "mean_diff_ci95": [
+              0.05708071224569238,
+              0.06224414344161578
+            ],
+            "mean_diff_distinguishable": true,
+            "cvar90_base": 5.83370084566578,
+            "cvar90_comp": 5.918756897754086,
+            "cvar90_diff_eur_per_kg": 0.08505605208830591,
+            "cvar90_diff_se": 0.003657459949219468,
+            "cvar90_diff_ci95": [
+              0.0783635590979066,
+              0.09221176151492347
+            ],
+            "cvar90_diff_distinguishable": true,
+            "n_bootstrap": 500
+          }
+        }
+      }
+    }
+  }
+}

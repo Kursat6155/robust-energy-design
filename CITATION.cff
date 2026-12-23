@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: robust-energy-design
+message: If you use this software, please cite it as below.
+type: software
+authors:
+  - family-names: Deniz
+    given-names: Kürşat
+version: 0.1.0
+date-released: 2026-12-23
+repository-code: https://github.com/Kursat6155/robust-energy-design
+license: MIT
