@@ -39,10 +39,10 @@ Let $f(x_1,\dots,x_d)$ be the model with independent inputs on the unit cube.
 The ANOVA decomposition writes
 
 $$
-f(x) = f_0 + \sum_i f_i(x_i) + \sum_{i<j} f_{ij}(x_i,x_j) + \cdots,
+f(x) = f_0 + \sum_i f_i(x_i) + \sum_{i \lt j} f_{ij}(x_i,x_j) + \cdots,
 $$
 
-so that the total variance is $V = \sum_i V_i + \sum_{i<j} V_{ij} + \cdots$. The
+so that the total variance is $V = \sum_i V_i + \sum_{i \lt j} V_{ij} + \cdots$. The
 first-order and total-order Sobol indices are
 
 $$
@@ -164,7 +164,7 @@ The quadratic response surface fits
 
 $$
 \hat{y}(x) = \beta_0 + \sum_i \beta_i x_i + \sum_i \beta_{ii} x_i^2
-+ \sum_{i<j} \beta_{ij} x_i x_j
++ \sum_{i \lt j} \beta_{ij} x_i x_j
 $$
 
 by linear least squares. It is exact for quadratic functions and is used as a simple
@@ -184,9 +184,9 @@ hyperparameters are fitted by maximising the log marginal likelihood with L-BFGS
 from two deterministic starting points. Prediction uses the Cholesky factorisation:
 
 $$
-\mu(x_*) = k_*^\top (K + \sigma_n^2 I)^{-1} y,
+\mu(x_{\ast}) = k_{\ast}^\top (K + \sigma_n^2 I)^{-1} y,
 \qquad
-\sigma^2(x_*) = \sigma_f^2 - k_*^\top (K + \sigma_n^2 I)^{-1} k_*.
+\sigma^2(x_{\ast}) = \sigma_f^2 - k_{\ast}^\top (K + \sigma_n^2 I)^{-1} k_{\ast}.
 $$
 
 The implementation is small and uses only NumPy and SciPy. It is accurate on smooth
