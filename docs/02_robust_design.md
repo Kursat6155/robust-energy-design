@@ -64,7 +64,7 @@ For horizontal global irradiance $G$ (W/m²) and ambient temperature $T_a$ (°C)
 $$
 T_{\text{cell}} = T_a + \frac{45 - 20}{800} G,
 \qquad
-CF_{\text{PV}} = \mathrm{clip}\left(\frac{G}{1000}\left[1 - 0.004(T_{\text{cell}} - 25)\right](1 - 0.14),\, 0,\, 1\right).
+CF_{\text{PV}} = \mathrm{clip}\left(\frac{G}{1000}\left[1 - 0.004(T_{\text{cell}} - 25)\right](1 - 0.14),\thinspace 0,\thinspace 1\right).
 $$
 
 The 14 % loss factor represents wiring, inverter, soiling and availability losses
@@ -97,7 +97,7 @@ specific consumption $s$ (MWh/kg), electrolyser rating $E$ (MW), battery energy
 $E_{\text{bat}}$ (MWh), battery capacity $B$ (MWh) and tank inventory $H$ (kg):
 
 1. **Direct electrolysis.** The power used for current demand is
-   $P_{\text{direct}} = \min(G,\, \min(Ds,\,E))$. The remaining power deficit is
+   $P_{\text{direct}} = \min(G,\thinspace \min(Ds,\thinspace E))$. The remaining power deficit is
    $P_{\text{gap}} = \min(Ds,E) - P_{\text{direct}}$; remaining surplus is
    $G - P_{\text{direct}}$.
 2. **Battery.** Surplus charges the battery up to its power limit $0.5B$ MW (a
@@ -121,8 +121,7 @@ battery balance; unit tests require all residuals to be below 1e-6. It also test
 the full-system balance
 
 $$
-\text{generation} = \text{electrolyser energy} + \text{battery losses}
-+ \text{curtailment} + \Delta(\text{stored battery energy}),
+\text{generation} = \text{electrolyser energy} + \text{battery losses} + \text{curtailment} + \Delta(\text{stored battery energy}),
 $$
 
 which catches errors that the simpler balance cannot see. The dispatch is a
@@ -243,8 +242,8 @@ Let $\ell(x,s)$ be the LCOH of design $x$ in scenario $s$.
   scenarios). The convex representation and linear-programming form of CVaR are
   from Rockafellar and Uryasev (2000); this package optimises the finite-sample
   estimator directly by differential evolution.
-- **Min-max regret:** over a finite set $\mathcal{S}_R$ of 70 scenarios,
-  minimise $\max_{s\in\mathcal{S}_R}[\ell(x,s) - \ell^*(s)]$, where $\ell^*(s)$ is
+- **Min-max regret:** over a finite set $\mathcal{S}$ of 70 scenarios,
+  minimise $\max_{s\in\mathcal{S}}[\ell(x,s) - \ell^{\mathrm{best}}(s)]$, where $\ell^{\mathrm{best}}(s)$ is
   the best cost found for scenario $s$ by separate multi-seed optimiser runs. The
   reference optima are checked so that the regret of every reported design is
   never negative.

@@ -65,14 +65,14 @@ $\text{branch A} = \text{product}$, so
 $$
 A = \begin{bmatrix}1 & -1 & -1 & 0\\ 0 & 1 & 0 & -1\end{bmatrix},
 \qquad
-y = [10.4,\; 3.9,\; 6.2,\; 4.1]^\top,
+y = [10.4,\thickspace 3.9,\thickspace 6.2,\thickspace 4.1]^\top,
 \qquad V = I_4.
 $$
 
 The estimate is
 
 $$
-\hat{x} = [10.32,\; 4.04,\; 6.28,\; 4.04]^\top,
+\hat{x} = [10.32,\thickspace 4.04,\thickspace 6.28,\thickspace 4.04]^\top,
 \qquad
 \chi^2 = 0.036,\quad \text{dof}=2,\quad p = 0.982.
 $$
@@ -156,8 +156,8 @@ measurement noise. The fault-free training set has 2,000 samples.
 For the false-alarm comparison, 12 independent repeated runs are used. In each
 run a separate fault-free validation sample of 10,000 samples sets the measured
 false-alarm rate of the univariate 3-sigma chart on the six sensors. The PCA
-$T^2$/$Q$ union limit and the threshold of a second 3-sigma-type chart on the seven
-variables (the six sensors plus specific consumption $1000\,P/H$ in kWh/kg) are
+union limit on $T^2$ and $Q$ and the threshold of a second 3-sigma-type chart on the seven
+variables (the six sensors plus specific consumption $1000\thinspace P/H$ in kWh/kg) are
 calibrated on that same validation sample to match that measured rate. All three
 charts are then evaluated on a separate fault-free test sample of 10,000 samples.
 The result is reported as a mean with a standard error across the 12 runs, not from
@@ -181,7 +181,7 @@ the delay comparison.
 ### Chance level on fault-free runs
 
 A false-alarm rate of about 0.8 % per sample means that chance alone triggers an
-alarm within a 100-sample window in about $1-(1-0.0082)^{100} \approx 56\%$ of
+alarm within a 100-sample window in about $1-(1-0.0082)^{100} \approx 56\text{ percent}$ of
 runs. To place the fault delays in context, the same three charts were run on 50
 fault-free runs with the same seeds, onset sample 100, 100-sample window and
 censoring at 200 samples. The measured chance levels are in

@@ -80,7 +80,7 @@ are recomputed. This keeps the pairing between $A$, $B$ and the mixed evaluation
 **Ishigami function** on $[-\pi,\pi]^3$:
 
 $$
-f(x) = \sin x_1 + a\sin^2 x_2 + b x_3^4 \sin x_1, \quad a=7,\; b=0.1.
+f(x) = \sin x_1 + a\sin^2 x_2 + b x_3^4 \sin x_1, \quad a=7,\thickspace b=0.1.
 $$
 
 Its closed-form variance is
@@ -138,7 +138,7 @@ $u_j = F_j(x_j) \in [0,1]$, then to $t_j = 2u_j - 1 \in [-1,1]$. Expand the outp
 orthonormal Legendre polynomials:
 
 $$
-\hat{y}(x) = \sum_{|\alpha| \le p} c_\alpha \prod_{j=1}^d \sqrt{2\alpha_j + 1}\, P_{\alpha_j}(t_j),
+\hat{y}(x) = \sum_{|\alpha| \le p} c_\alpha \prod_{j=1}^d \sqrt{2\alpha_j + 1}\thinspace P_{\alpha_j}(t_j),
 $$
 
 where $|\alpha| = \sum_j \alpha_j \le p$ and $P_k$ is the Legendre polynomial of degree
@@ -147,9 +147,9 @@ orthonormal with respect to the uniform measure, the variance contribution of ea
 term is $c_\alpha^2$, and Sobol indices follow directly:
 
 $$
-S_i = \frac{\sum_{\alpha:\,\text{support}(\alpha)=\{i\}} c_\alpha^2}{\sum_{\alpha\ne 0} c_\alpha^2},
+S_i = \frac{\sum_{\alpha:\thinspace \text{support}(\alpha)=\lbrace i\rbrace } c_\alpha^2}{\sum_{\alpha\ne 0} c_\alpha^2},
 \qquad
-S_{T_i} = \frac{\sum_{\alpha:\,\alpha_i>0} c_\alpha^2}{\sum_{\alpha\ne 0} c_\alpha^2}.
+S_{T_i} = \frac{\sum_{\alpha:\thinspace \alpha_i>0} c_\alpha^2}{\sum_{\alpha\ne 0} c_\alpha^2}.
 $$
 
 On the Ishigami function with a degree-9 expansion fitted on 2048 Sobol samples, the
@@ -163,8 +163,7 @@ depends on the truncation degree; the JSON reports the exact degree and error.
 The quadratic response surface fits
 
 $$
-\hat{y}(x) = \beta_0 + \sum_i \beta_i x_i + \sum_i \beta_{ii} x_i^2
-+ \sum_{i \lt j} \beta_{ij} x_i x_j
+\hat{y}(x) = \beta_0 + \sum_i \beta_i x_i + \sum_i \beta_{ii} x_i^2 + \sum_{i \lt j} \beta_{ij} x_i x_j
 $$
 
 by linear least squares. It is exact for quadratic functions and is used as a simple
